@@ -254,63 +254,50 @@ async function main() {
   if (existingEvents === 0) {
     const eventsData = [
       {
-        slug: "dem-sach-pho-thi-hoan-ca-bam-hvktqs",
-        title: 'Đêm Sách "Phố Thị Hoan Ca" — Không Gian Đọc & Chia Sẻ Tri Thức BAM',
-        category: "Đêm Sách",
-        summary:
-          "Chương trình Đêm Sách truyền thống của CLB Sách & Hành Động HVKTQS (BAM) mang đến không gian thưởng sách, giao lưu diễn giả, acoustic và kết nối bạn đọc Học viện.",
-        content: `Đêm Sách là hoạt động thương hiệu đậm bản sắc của CLB Sách & Hành Động Học viện Kỹ thuật Quân sự (BAM), nơi những người trẻ yêu tri thức cùng tạm gác nhịp sống vội vã để lắng nghe những trang sách hay và câu chuyện truyền cảm hứng.
-
-Đến với Đêm Sách "Phố Thị Hoan Ca", các bạn học viên và sinh viên sẽ được trải nghiệm:
-- Không gian trưng bày & mượn sách miễn phí từ Tủ sách BAM HVKTQS.
-- Phần giao lưu, chia sẻ góc nhìn đọc sâu cùng khách mời và các thế hệ thành viên BAM.
-- Mini-concert acoustic ấm cúng kết hợp các trò chơi đố vui văn học nhận quà tặng độc quyền của CLB.
-- Góc gây quỹ móc khóa & bao lì xì BAM nhằm bổ sung thêm nhiều đầu sách mới cho tủ sách Học viện.`,
-        coverImage: "/images/events/dem-sach-khi-gio-thay-mau.jpg",
-        eventDate: new Date("2026-12-20T18:30:00+07:00"),
-        endTime: "21:30",
-        location: "Sảnh Nhà H3 — Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)",
-        status: "UPCOMING",
-        maxParticipants: 200,
-        featured: true,
-        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
-      },
-      {
-        slug: "chien-dich-gay-quy-xuan-moc-khoa-va-li-xi-bam-hvktqs",
-        title: "Chiến Dịch Gây Quỹ Mùa Xuân BAM: Móc Khóa & Bao Lì Xì Tri Thức",
+        slug: "phat-hanh-bo-moc-khoa-hvktqs-ban-dac-biet-ky-niem-60-nam",
+        title: "Phát Hành Bộ Móc Khóa HVKTQS — Bản Đặc Biệt Kỷ Niệm 60 Năm (1966–2026)",
         category: "Gây quỹ CLB",
         summary:
-          "Đồng hành cùng CLB Sách & Hành Động HVKTQS lan tỏa văn hóa đọc: toàn bộ lợi nhuận từ móc khóa và bao lì xì sẽ bổ sung sách mới cho tủ sách miễn phí của Học viện.",
-        content: `Tiếp nối truyền thống 10 năm xây dựng văn hóa đọc tại Học viện Kỹ thuật Quân sự (10/10/2016 – 2026), CLB Sách & Hành Động HVKTQS (BAM) chính thức mở bán chiến dịch gây quỹ mùa Xuân với các ấn phẩm thiết kế mang đậm dấu ấn BAM & MTA.
+          "Bộ sưu tập móc khóa lưu niệm kỷ niệm 60 năm Ngày truyền thống Học viện Kỹ thuật Quân sự do chính CLB Sách & Hành Động HVKTQS (BAM) thiết kế và phát hành gây quỹ tủ sách.",
+        content: `Chào mừng kỷ niệm 60 năm Ngày truyền thống Học viện Kỹ thuật Quân sự (28/10/1966 – 28/10/2026), CLB Sách & Hành Động HVKTQS (BAM) chính thức phát hành bộ móc khóa phiên bản đặc biệt mang đậm dấu ấn biểu tượng Học viện.
 
-Các sản phẩm gây quỹ chính thức:
-1. Móc khóa biểu trưng CLB BAM (Mica cao cấp & Gỗ óc chó khắc laser tinh xảo).
-2. Bộ Bao Lì Xì Tết "Xuân Tri Thức" và "Hành Động Vươn Xa" ép kim sang trọng.
-3. Các gói Combo Tiết Kiệm tặng kèm Bookmark thiết kế riêng của CLB.
-
-Bạn có thể đặt hàng trực tiếp tại mục Cửa hàng ngay trên website, quét mã VietQR tiện lợi hoặc nhận trực tiếp tại Phòng CLB (Phòng 412, Tầng 4, Tòa S9 mới) vào Thứ 7 & Chủ Nhật!`,
-        coverImage: "/images/events/hoi-trai-60-nam-hvktqs-nhom.jpg",
-        eventDate: new Date("2027-01-05T08:00:00+07:00"),
+Bạn có thể đặt mua trực tiếp tại mục Cửa hàng ngay trên website (hỗ trợ VietQR) hoặc ghé Phòng 412, Tầng 4, Tòa S9 mới vào Thứ 7 & Chủ Nhật hàng tuần để chọn mẫu trực tiếp!`,
+        coverImage: "/images/events/moc-khoa-60-nam-hvktqs.jpg",
+        eventDate: new Date("2026-10-24T08:00:00+07:00"),
         endTime: "18:00",
-        location: "Phòng 412, Tầng 4, Tòa S9 mới (T7 & CN) & Cửa hàng trực tuyến",
-        status: "UPCOMING",
+        location: "Phòng 412, Tầng 4, Tòa S9 mới (Thứ 7 & CN) & Cửa hàng trực tuyến",
+        status: "ONGOING",
         maxParticipants: 300,
         featured: true,
         facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
       },
       {
+        slug: "sinh-hoat-doc-sach-va-mo-cua-tu-sach-bam-cuoi-tuan",
+        title: "Sinh Hoạt Đọc Sách & Mở Cửa Tủ Sách Miễn Phí Cuối Tuần Tại Phòng 412 S9 Mới",
+        category: "Sinh hoạt CLB",
+        summary:
+          "Lịch sinh hoạt và mở cửa phòng đọc, cho mượn – trả sách miễn phí định kỳ của CLB Sách & Hành Động HVKTQS (BAM) vào hai ngày cuối tuần Thứ 7 & Chủ Nhật.",
+        content: `Mỗi dịp cuối tuần Thứ 7 và Chủ Nhật, Phòng sinh hoạt của CLB Sách & Hành Động Học viện Kỹ thuật Quân sự (BAM) lại mở cửa đón các bạn học viên, sinh viên ghé đọc sách, giao lưu và mượn sách hoàn toàn miễn phí.`,
+        coverImage: "/images/events/hoi-trai-60-nam-hvktqs-nhom.jpg",
+        eventDate: new Date("2026-12-12T08:30:00+07:00"),
+        endTime: "17:00",
+        location: "Phòng 412, Tầng 4, Tòa S9 mới — Học viện Kỹ thuật Quân sự",
+        status: "UPCOMING",
+        maxParticipants: 100,
+        featured: true,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
         slug: "dem-ky-niem-10-nam-tuoi-tre-bam-luu-dau-thanh-xuan",
-        title: 'Đêm Kỷ Niệm 10 Năm Tuổi Trẻ BAM — "Lưu Dấu Thanh Xuân" (2016–2026)',
+        title: 'Đêm Kỷ Niệm 10 Năm Thành Lập BAM — "Lưu Dấu Thanh Xuân" (2016–2026)',
         category: "Kỷ niệm CLB",
         summary:
-          "Cột mốc đáng nhớ đánh dấu hành trình 10 năm (10/10/2016 – 2026) của CLB Sách & Hành Động HVKTQS cùng các thế hệ thành viên, cựu thành viên, BNA Việt Nam và CLB bạn.",
-        content: `Ngày 14/11 vừa qua, Đêm kỷ niệm 10 năm thành lập CLB Sách & Hành Động Học viện Kỹ thuật Quân sự với chủ đề "Lưu Dấu Thanh Xuân" đã diễn ra trong không khí trang trọng, ấm áp và tràn đầy cảm xúc.
-
-Hành trình mới đã mở ra — hẹn gặp tất cả mọi người trong thật nhiều dự án sách và sự kiện ý nghĩa sắp tới với tinh thần "Đọc sách — Tư duy để Hành động"!`,
+          "Đêm hội kỷ niệm 10 năm thành lập CLB Sách & Hành Động HVKTQS (10/10/2016 – 2026) diễn ra tối 14/11/2026 tại Hội trường S5 với sự tham dự của các cơ quan Học viện, BNA Việt Nam và các thế hệ BAM.",
+        content: `Tối ngày 14/11/2026 tại Hội trường S5 — Học viện Kỹ thuật Quân sự, Đêm kỷ niệm 10 năm thành lập CLB Sách & Hành Động HVKTQS với chủ đề "Lưu Dấu Thanh Xuân" đã diễn ra trong không khí trang trọng, ấm áp và tràn đầy cảm xúc.`,
         coverImage: "/images/events/bam-10-nam-luu-dau-thanh-xuan.jpg",
         eventDate: new Date("2026-11-14T18:30:00+07:00"),
         endTime: "21:30",
-        location: "Học viện Kỹ thuật Quân sự — 236 Hoàng Quốc Việt",
+        location: "Hội trường S5 — Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)",
         status: "PAST",
         maxParticipants: 250,
         featured: true,
@@ -318,49 +305,17 @@ Hành trình mới đã mở ra — hẹn gặp tất cả mọi người trong 
       },
       {
         slug: "hoi-trai-ky-niem-60-nam-hvktqs-gian-trai-bam-va-lien-clb",
-        title: "Hội Trại Kỷ Niệm 60 Năm HVKTQS (1966–2026) — Gian Trại BAM & Tiểu Đoàn 3",
+        title: "Hội Trại Kỷ Niệm 60 Năm Ngày Truyền Thống HVKTQS & Ngày Hội Văn Hóa",
         category: "Hội trại & Giao lưu",
         summary:
-          "CLB Sách & Hành Động HVKTQS hòa mình vào không khí rộn ràng của Hội trại chào mừng 60 năm Ngày truyền thống Học viện Kỹ thuật Quân sự (28/10/1966 – 28/10/2026).",
-        content: `Hướng tới kỷ niệm 60 năm Ngày truyền thống Học viện Kỹ thuật Quân sự (28/10/1966 – 28/10/2026), các thành viên BAM đã đồng hành cùng Tiểu đoàn 3 và Liên CLB Học viện dựng trại, tổ chức góc sách giao lưu và các hoạt động tập thể sôi nổi.`,
+          "Hoạt động gian hàng sách, trưng bày ấn phẩm và giao lưu của các thành viên CLB BAM trong khuôn khổ Hội trại Kỷ niệm 60 năm Ngày truyền thống Học viện (28/10/1966 – 28/10/2026).",
+        content: `Hướng tới kỷ niệm 60 năm Ngày truyền thống Học viện Kỹ thuật Quân sự (28/10/1966 – 28/10/2026), các thành viên CLB Sách & Hành Động HVKTQS (BAM) trong sắc áo đồng phục CLB đã trực tiếp dựng trại, tổ chức gian hàng văn hóa đọc và các trò chơi giao lưu sôi nổi.`,
         coverImage: "/images/events/hoi-trai-60-nam-hvktqs-trai.jpg",
         eventDate: new Date("2026-10-06T08:00:00+07:00"),
         endTime: "17:30",
         location: "Khuôn viên Học viện Kỹ thuật Quân sự — 236 Hoàng Quốc Việt",
         status: "PAST",
         maxParticipants: 200,
-        featured: true,
-        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
-      },
-      {
-        slug: "dem-hoi-giao-luu-va-phao-hoa-ky-niem-60-nam-hvktqs",
-        title: "Đêm Hội Giao Lưu & Pháo Hoa Chào Mừng 60 Năm Truyền Thống HVKTQS",
-        category: "Hội trại & Giao lưu",
-        summary:
-          "Khoảnh khắc bùng nổ cảm xúc của các thành viên CLB BAM cùng hàng nghìn học viên, sinh viên Học viện trong đêm hội giao lưu văn nghệ và pháo hoa rực rỡ.",
-        content: `Khép lại ngày hội trại đầy năng lượng là Đêm hội giao lưu văn nghệ và màn pháo hoa rực rỡ chào mừng 60 năm xây dựng và trưởng thành của Học viện Kỹ thuật Quân sự.`,
-        coverImage: "/images/events/dem-hoi-60-nam-phao-hoa.jpg",
-        eventDate: new Date("2026-10-06T19:00:00+07:00"),
-        endTime: "22:00",
-        location: "Sân vận động — Học viện Kỹ thuật Quân sự",
-        status: "PAST",
-        maxParticipants: 300,
-        featured: true,
-        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
-      },
-      {
-        slug: "dem-sach-khi-gio-thay-mau-bam-hvktqs-x-su-pham",
-        title: 'Đêm Sách "Khi Gió Thay Màu" — BAM HVKTQS × Sách & Hành Động Sư Phạm',
-        category: "Đêm Sách",
-        summary:
-          "Sự kiện giao lưu đọc sách liên trường đầy ấn tượng tại Sảnh H3 HVKTQS cùng sự góp mặt của các diễn giả: thầy Nguyễn Xuân Thấu, anh Đỗ Ngọc Dũng và anh Cao Thế Anh.",
-        content: `Ngày 12/04/2025 tại Sảnh H3 — Học viện Kỹ thuật Quân sự, CLB Sách & Hành Động HVKTQS (BAM) đã phối hợp cùng CLB Sách và Hành Động Đại học Sư phạm tổ chức thành công Đêm Sách với chủ đề "Khi Gió Thay Màu".`,
-        coverImage: "/images/events/dem-sach-khi-gio-thay-mau.jpg",
-        eventDate: new Date("2025-04-12T18:30:00+07:00"),
-        endTime: "21:30",
-        location: "Sảnh H3 — Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)",
-        status: "PAST",
-        maxParticipants: 250,
         featured: true,
         facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
       },
@@ -377,6 +332,54 @@ Hành trình mới đã mở ra — hẹn gặp tất cả mọi người trong 
         location: "Học viện Kỹ thuật Quân sự — 236 Hoàng Quốc Việt",
         status: "PAST",
         maxParticipants: 180,
+        featured: true,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
+        slug: "dem-sach-khi-gio-thay-mau-bam-hvktqs-x-su-pham",
+        title: 'Đêm Sách "Khi Gió Thay Màu" — BAM HVKTQS × Sách & Hành Động Sư Phạm (BAP)',
+        category: "Đêm Sách",
+        summary:
+          "Đêm Sách do CLB Sách & Hành Động HVKTQS (BAM) phối hợp cùng CLB Sách & Hành Động Sư Phạm (BAP) đồng tổ chức tại Sảnh H3 HVKTQS cùng các diễn giả khách mời đặc biệt.",
+        content: `Từ 17h00 – 21h00 ngày 12/04/2025 tại Sảnh H3 — Học viện Kỹ thuật Quân sự, CLB Sách & Hành Động HVKTQS (BAM) đã phối hợp cùng CLB Sách và Hành Động Đại học Sư phạm (BAP) đồng tổ chức thành công Đêm Sách với chủ đề "Khi Gió Thay Màu".`,
+        coverImage: "/images/events/dem-sach-khi-gio-thay-mau.jpg",
+        eventDate: new Date("2025-04-12T17:00:00+07:00"),
+        endTime: "21:00",
+        location: "Sảnh H3 — Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)",
+        status: "PAST",
+        maxParticipants: 250,
+        featured: true,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
+        slug: "hoi-trai-2024-dong-ve-lua-len-lien-minh-4-clb-hvktqs",
+        title: 'Hội Trại 2024: "Đông Về, Lửa Lên — Gắn Kết, Đam Mê, Vững Vàng, Bứt Phá"',
+        category: "Hội trại & Giao lưu",
+        summary:
+          "Sự kiện Hội trại lần đầu tiên kết hợp tổ chức bởi 4 CLB Học viện Kỹ thuật Quân sự: CLB Sách & Hành Động (BAM), CLB Guitar, MTA Dance Crew và CLB Sinh viên Tình nguyện.",
+        content: `Ngày 14/12/2024 tại Sân bóng Học viện Kỹ thuật Quân sự, Hội trại 2024 với chủ đề "Đông Về, Lửa Lên" đã được 4 CLB trực thuộc Học viện (trong đó có BAM HVKTQS) đồng tổ chức.`,
+        coverImage: "/images/events/hoi-trai-2024-bam.jpg",
+        eventDate: new Date("2024-12-14T14:00:00+07:00"),
+        endTime: "22:00",
+        location: "Sân bóng — Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)",
+        status: "PAST",
+        maxParticipants: 300,
+        featured: false,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
+        slug: "sweet-party-mung-sinh-nhat-lan-thu-8-clb-bam",
+        title: "SWEET – Party: Mừng Sinh Nhật Lần Thứ 8 Của CLB BAM HVKTQS",
+        category: "Kỷ niệm CLB",
+        summary:
+          "Sự kiện mừng sinh nhật lần thứ 8 của CLB Sách & Hành Động HVKTQS với không gian Sweet Corner ấm cúng, tri ân và gắn kết các thế hệ thành viên yêu sách.",
+        content: `Tháng 10/2024, CLB Sách & Hành Động Học viện Kỹ thuật Quân sự đã tổ chức sự kiện "SWEET – Party" mừng sinh nhật lần thứ 8 với không gian Sweet Corner ngọt ngào.`,
+        coverImage: "/images/events/sweet-party-sn8-bam.jpg",
+        eventDate: new Date("2024-10-30T18:30:00+07:00"),
+        endTime: "21:30",
+        location: "Học viện Kỹ thuật Quân sự — 236 Hoàng Quốc Việt",
+        status: "PAST",
+        maxParticipants: 150,
         featured: false,
         facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
       },
@@ -396,15 +399,15 @@ Hành trình mới đã mở ra — hẹn gặp tất cả mọi người trong 
     const productsData = [
       {
         slug: "moc-khoa-mica-bieu-trung-bna-hvktqs",
-        name: "Móc Khóa Mica Đôi Biểu Trưng BAM HVKTQS",
+        name: "Móc Khóa HVKTQS — Bản Đặc Biệt Kỷ Niệm 60 Năm (BAM)",
         category: "KEYCHAIN",
         price: 25000,
         originalPrice: 30000,
         description:
-          "Móc khóa Mica 2 lớp in UV chống xước hình cuốn sách mở kết hợp ngôi sao vàng đặc trưng Học viện Kỹ thuật Quân sự. Kèm khoen kim loại chắc chắn, thích hợp treo balo, chìa khóa phòng.",
-        image: "/images/product-keychain-acrylic.jpg",
+          "Phiên bản móc khóa đặc biệt kỷ niệm 60 năm Học viện Kỹ thuật Quân sự (1966–2026) do chính CLB BAM thiết kế và phát hành gây quỹ tủ sách miễn phí.",
+        image: "/images/events/moc-khoa-60-nam-hvktqs.jpg",
         stock: 48,
-        badge: "Bán chạy",
+        badge: "Bản 60 năm MTA",
         featured: true,
       },
       {
