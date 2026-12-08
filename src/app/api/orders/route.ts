@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser, requireUser } from "@/lib/auth";
@@ -133,6 +134,8 @@ export async function POST(req: Request) {
     });
 
     const vietqrUrl = buildVietQRUrl(order.totalAmount, `CLB SACH ${order.orderCode}`);
+    revalidatePath("/");
+    revalidatePath("/shop");
     return NextResponse.json({ order, vietqrUrl }, { status: 201 });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "";

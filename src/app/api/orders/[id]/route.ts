@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -51,6 +52,8 @@ export async function PATCH(
       });
     });
 
+    revalidatePath("/");
+    revalidatePath("/shop");
     return NextResponse.json({ order: updated });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "";

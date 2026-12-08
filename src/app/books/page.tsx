@@ -3,7 +3,7 @@ import { BookOpen } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { BooksCatalogClient } from "@/components/BooksCatalogClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function BooksPage() {
   const books = await prisma.book.findMany({

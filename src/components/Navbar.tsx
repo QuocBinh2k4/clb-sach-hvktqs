@@ -83,6 +83,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
                 className={`whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   active
                     ? "bg-[#0B3B22] text-white shadow-sm"
@@ -96,6 +97,7 @@ export function Navbar() {
           {user?.role === "ADMIN" && (
             <Link
               href="/admin"
+              prefetch={true}
               className={`ml-0.5 whitespace-nowrap inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                 pathname.startsWith("/admin")
                   ? "bg-gradient-to-r from-[#008F39] to-[#00702C] text-white shadow-sm ring-1 ring-[#FACC15]/70"

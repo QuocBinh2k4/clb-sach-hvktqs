@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -36,6 +37,8 @@ export async function PATCH(
       where: { id },
       data: parsed.data,
     });
+    revalidatePath("/");
+    revalidatePath("/shop");
     return NextResponse.json({ product });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "";
@@ -59,9 +62,13 @@ export async function DELETE(
     if (orderCount > 0) {
       // Soft-hide instead of breaking order history
       await prisma.product.update({ where: { id }, data: { active: false } });
+      revalidatePath("/");
+      revalidatePath("/shop");
       return NextResponse.json({ ok: true, archived: true });
     }
     await prisma.product.delete({ where: { id } });
+    revalidatePath("/");
+    revalidatePath("/shop");
     return NextResponse.json({ ok: true });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "";

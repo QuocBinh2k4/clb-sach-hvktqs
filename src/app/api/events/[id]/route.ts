@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser, requireAdmin } from "@/lib/auth";
@@ -45,6 +46,8 @@ export async function GET(
       return NextResponse.json({ error: "Không tìm thấy sự kiện." }, { status: 404 });
     }
 
+    revalidatePath("/");
+    revalidatePath("/events");
     return NextResponse.json({ event });
   } catch (err) {
     console.error("GET /api/events/[id] error:", err);
@@ -77,6 +80,8 @@ export async function PATCH(
       },
     });
 
+    revalidatePath("/");
+    revalidatePath("/events");
     return NextResponse.json({ event });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "";
@@ -97,6 +102,8 @@ export async function DELETE(
     await requireAdmin();
     const { id } = await context.params;
     await prisma.event.delete({ where: { id } });
+    revalidatePath("/");
+    revalidatePath("/events");
     return NextResponse.json({ ok: true });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "";

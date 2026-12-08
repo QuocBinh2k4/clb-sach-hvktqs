@@ -358,26 +358,33 @@ export default function AdminDashboardPage() {
         })}
       </div>
 
-      {/* Active Tab Panel with Smooth Entrance */}
-      <div key={tab} className="animate-fade-up">
+      {/* Active Tab Panel — Instant zero-remount tab switching */}
+      <div>
         {loading && !stats ? (
           <div className="rounded-2xl border border-[#D7E5DC] bg-white py-20 text-center text-sm text-[#425A4B] flex flex-col items-center gap-3">
             <Sparkles className="h-7 w-7 text-[#008F39] animate-spin" />
             Đang tải bảng điều khiển quản trị...
           </div>
-        ) : tab === "borrows" ? (
-          <AdminBorrowsTab records={borrows} onRefresh={loadAll} toast={toast} />
-        ) : tab === "books" ? (
-          <AdminBooksTab books={books} onRefresh={loadAll} toast={toast} />
-        ) : tab === "events" ? (
-          <AdminEventsTab events={events} onRefresh={loadAll} toast={toast} />
         ) : (
-          <AdminShopTab
-            products={products}
-            orders={orders}
-            onRefresh={loadAll}
-            toast={toast}
-          />
+          <>
+            <div className={tab === "borrows" ? "block" : "hidden"}>
+              <AdminBorrowsTab records={borrows} onRefresh={loadAll} toast={toast} />
+            </div>
+            <div className={tab === "books" ? "block" : "hidden"}>
+              <AdminBooksTab books={books} onRefresh={loadAll} toast={toast} />
+            </div>
+            <div className={tab === "events" ? "block" : "hidden"}>
+              <AdminEventsTab events={events} onRefresh={loadAll} toast={toast} />
+            </div>
+            <div className={tab === "shop" ? "block" : "hidden"}>
+              <AdminShopTab
+                products={products}
+                orders={orders}
+                onRefresh={loadAll}
+                toast={toast}
+              />
+            </div>
+          </>
         )}
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -82,6 +83,8 @@ export async function POST(req: Request) {
       },
     });
 
+    revalidatePath("/");
+    revalidatePath("/events");
     return NextResponse.json({ event }, { status: 201 });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "";

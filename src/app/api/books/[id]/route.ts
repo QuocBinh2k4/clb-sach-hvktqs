@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
@@ -35,6 +36,9 @@ export async function GET(
     if (!book) {
       return NextResponse.json({ error: "Không tìm thấy sách." }, { status: 404 });
     }
+    revalidatePath("/");
+    revalidatePath("/books");
+    revalidatePath(`/books/${id}`);
     return NextResponse.json({ book });
   } catch (err) {
     console.error("GET /api/books/[id] error:", err);
@@ -78,6 +82,9 @@ export async function PATCH(
       },
     });
 
+    revalidatePath("/");
+    revalidatePath("/books");
+    revalidatePath(`/books/${id}`);
     return NextResponse.json({ book });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "";
@@ -98,6 +105,8 @@ export async function DELETE(
     await requireAdmin();
     const { id } = await context.params;
     await prisma.book.delete({ where: { id } });
+    revalidatePath("/");
+    revalidatePath("/books");
     return NextResponse.json({ ok: true });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "";
