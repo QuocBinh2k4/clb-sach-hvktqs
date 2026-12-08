@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ShoppingBag, Check, Sparkles } from "lucide-react";
 import { useApp } from "./Providers";
+import { CornerFiligree } from "./ClubOrnaments";
 import { formatVND, PRODUCT_CATEGORY_LABELS } from "@/lib/format";
 
 export type ProductDTO = {
@@ -45,37 +46,36 @@ export function ProductCard({ product }: { product: ProductDTO }) {
   };
 
   return (
-    <div className="group card-elevated flex flex-col overflow-hidden rounded-2xl border border-[#D7E5DC] bg-white shadow-2xs hover:border-[#008F39]/50">
+    <div className="group card-elevated relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#D2E2D8] bg-white shadow-sm hover:border-[#D4A017]/75">
       <div className="relative aspect-square overflow-hidden bg-[#ECF5EF]">
+        <CornerFiligree color="rgba(250, 204, 21, 0.7)" size={18} inset="inset-2" />
         <img
           src={product.image}
           alt={product.name}
           className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110"
         />
-        {/* Subtle gloss hover sheen */}
         <div className="book-sheen pointer-events-none absolute inset-0" />
-        {/* Bottom dark gradient fade for polish */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0B3B22]/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#072917]/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         {product.badge && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#008F39] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md ring-1 ring-[#FACC15]/70">
+          <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1 rounded-full bg-[#008F39] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md ring-1 ring-[#FACC15]/80">
             <Sparkles className="h-3 w-3 text-[#FACC15]" />
             {product.badge}
           </span>
         )}
-        <span className="absolute right-3 top-3 rounded-full bg-[#0B3B22]/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
+        <span className="absolute right-3 top-3 z-20 rounded-full bg-[#072917]/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FACC15] backdrop-blur-xs border border-[#FACC15]/30">
           {PRODUCT_CATEGORY_LABELS[product.category] || product.category}
         </span>
 
         {discountPct > 0 && !outOfStock && (
-          <span className="absolute left-3 bottom-3 rounded-lg bg-[#FACC15] px-2 py-0.5 text-[11px] font-extrabold text-[#0B3B22] shadow-sm">
-            -{discountPct}%
+          <span className="absolute left-3 bottom-3 z-20 rounded-lg bg-[#FACC15] px-2.5 py-0.5 text-[11px] font-extrabold text-[#072917] shadow-md">
+            Tiết kiệm {discountPct}%
           </span>
         )}
 
         {outOfStock && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#0B3B22]/65 backdrop-blur-[2px]">
-            <span className="rounded-xl bg-white px-4 py-1.5 text-sm font-bold text-[#0B3B22] shadow-lg">
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#072917]/65 backdrop-blur-[2px]">
+            <span className="rounded-xl bg-white px-4 py-1.5 text-sm font-bold text-[#072917] shadow-lg">
               Tạm hết hàng
             </span>
           </div>
@@ -83,10 +83,10 @@ export function ProductCard({ product }: { product: ProductDTO }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-editorial text-lg font-bold text-[#0B3B22] leading-snug line-clamp-2 group-hover:text-[#008F39] transition-colors">
+        <h3 className="font-editorial text-lg font-bold text-[#082D1A] leading-snug line-clamp-2 group-hover:text-[#008F39] transition-colors">
           {product.name}
         </h3>
-        <p className="mt-2 text-xs sm:text-sm text-[#425A4B] line-clamp-2 flex-1">
+        <p className="mt-2 text-xs sm:text-sm text-[#3F5849] line-clamp-2 flex-1">
           {product.description}
         </p>
 
@@ -102,7 +102,7 @@ export function ProductCard({ product }: { product: ProductDTO }) {
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-[#425A4B] mt-0.5">
+            <p className="text-[11px] text-[#3F5849] mt-0.5">
               Còn lại: <strong>{product.stock}</strong> sản phẩm
             </p>
           </div>
@@ -117,8 +117,8 @@ export function ProductCard({ product }: { product: ProductDTO }) {
               outOfStock
                 ? "bg-slate-200 text-slate-500 cursor-not-allowed"
                 : inCartQty > 0
-                ? "bg-[#0B3B22] text-white hover:bg-[#14532D]"
-                : "bg-[#008F39] text-white hover:bg-[#006E2C]"
+                ? "bg-[#072917] text-[#FACC15] hover:bg-[#14532D]"
+                : "bg-gradient-to-r from-[#008F39] to-[#00742E] text-white hover:shadow-md"
             }`}
           >
             {inCartQty > 0 ? (

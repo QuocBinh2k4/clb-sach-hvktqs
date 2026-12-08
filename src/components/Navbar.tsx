@@ -48,10 +48,12 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "border-b border-[#008F39]/25 bg-white/90 shadow-md shadow-[#0B3B22]/8 backdrop-blur-xl"
-          : "border-b-2 border-[#008F39]/20 bg-[#F6FAF7]/95 backdrop-blur-md"
+          ? "border-b border-[#D4A017]/35 bg-white/92 shadow-lg shadow-[#082D1A]/10 backdrop-blur-xl"
+          : "border-b border-[#D4A017]/30 bg-[#F5F9F6]/95 backdrop-blur-md"
       }`}
     >
+      {/* Fine gleaming gold-emerald top hairline bar */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#072917] via-[#FACC15] to-[#008F39]" />
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
         {/* Official Club Logo Brand */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">

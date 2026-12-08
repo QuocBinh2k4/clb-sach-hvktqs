@@ -1,7 +1,7 @@
 import React from "react";
-import { BookOpen } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { BooksCatalogClient } from "@/components/BooksCatalogClient";
+import { OrnatePageBanner } from "@/components/ClubOrnaments";
 
 export const revalidate = 60;
 
@@ -10,22 +10,29 @@ export default async function BooksPage() {
     orderBy: [{ featured: "desc" }, { code: "asc" }],
   });
 
+  const totalCopies = books.reduce((s, b) => s + b.totalCopies, 0);
+  const availCopies = books.reduce((s, b) => s + b.availableCopies, 0);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#008F39]">
-            <BookOpen className="h-4 w-4" />
-            Thư viện CLB Sách &amp; Hành động HVKTQS
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <OrnatePageBanner
+        eyebrow="Thư viện CLB Sách & Hành Động HVKTQS (BAM)"
+        title="Tủ sách Dùng chung Học viện"
+        subtitle="Tra cứu các đầu sách hiện có tại Phòng 412, Tầng 4, Tòa S9 mới, kiểm tra số lượng còn sẵn và đăng ký mượn hoàn toàn miễn phí cho học viên, sinh viên."
+        rightSlot={
+          <div className="rounded-2xl border border-[#FACC15]/40 bg-white/10 px-5 py-3.5 backdrop-blur-xs text-right">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#FACC15]">
+              Hiện trạng kho sách
+            </p>
+            <p className="font-editorial text-2xl font-bold text-white mt-0.5">
+              {availCopies} / {totalCopies}{" "}
+              <span className="text-sm font-sans font-normal text-emerald-100">
+                bản sẵn sàng
+              </span>
+            </p>
           </div>
-          <h1 className="mt-1.5 font-editorial text-3xl sm:text-4xl font-bold text-[#0B3B22]">
-            Tủ sách Học viện
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#425A4B]">
-            Tra cứu các đầu sách hiện có, kiểm tra số lượng còn sẵn và đăng ký mượn sách miễn phí trực tuyến.
-          </p>
-        </div>
-      </div>
+        }
+      />
 
       <BooksCatalogClient initialBooks={books} />
     </div>

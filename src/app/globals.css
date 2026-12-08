@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg-paper: #f6faf7;
+  --bg-paper: #f5f9f6;
+  --bg-parchment: #fbfcf9;
   --bg-card: #ffffff;
-  --ink-forest: #0b3b22;
-  --ink-muted: #425a4b;
+  --ink-forest: #082d1a;
+  --ink-muted: #3f5849;
   --brand-green: #008f39;
   --brand-green-hover: #006e2c;
-  --brand-gold: #eab308;
+  --brand-gold: #d4a017;
   --brand-gold-bright: #facc15;
-  --border-sage: #d7e5dc;
+  --border-sage: #d2e2d8;
 }
 
 @layer base {
@@ -33,11 +34,44 @@
   }
 }
 
-/* Subtle botanical paper texture matching BAM HVKTQS green & gold */
+/* Fine botanical & academic lattice backgrounds */
 .bg-paper-pattern {
-  background-color: #f6faf7;
-  background-image: radial-gradient(#c6decf 0.85px, transparent 0.85px);
-  background-size: 24px 24px;
+  background-color: #f5f9f6;
+  background-image:
+    radial-gradient(rgba(0, 143, 57, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(212, 160, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 160, 23, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px, 72px 72px, 72px 72px;
+}
+
+/* Dark imperial emerald diamond lattice for feature sections */
+.bg-emerald-lattice {
+  background-color: #072917;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0, 143, 57, 0.28), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(250, 204, 21, 0.14), transparent 48%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(250, 204, 21, 0.04) 0px,
+      rgba(250, 204, 21, 0.04) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(250, 204, 21, 0.04) 0px,
+      rgba(250, 204, 21, 0.04) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* Fine parchment double-line gold card styling */
+.plaque-gold {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbf8 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 160, 23, 0.28),
+    0 14px 36px -18px rgba(8, 45, 26, 0.22);
 }
 
 /* ===========================
@@ -69,7 +103,16 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -122,21 +165,6 @@
   }
 }
 
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.12);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.12);
-    opacity: 0;
-  }
-}
-
 /* Utility classes */
 .animate-aurora {
   animation: aurora-float 11s ease-in-out infinite;
@@ -148,6 +176,10 @@
 
 .animate-float-gentle {
   animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-slow-spin {
+  animation: slow-spin 42s linear infinite;
 }
 
 .animate-fade-up {
@@ -165,7 +197,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -186,7 +218,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0.35) 50%,
     transparent 100%
   );
   transform: translateX(-140%) skewX(-20deg);
@@ -198,59 +230,83 @@
   animation: shimmer-sweep 0.85s ease forwards;
 }
 
-/* 3D Hardcover Book Hover Tilt & Gloss Sheen */
+/* Deluxe 3D Collector Hardcover Book Hover */
 .book-stage {
-  perspective: 900px;
+  perspective: 1000px;
 }
 
 .book-3d {
   transform-style: preserve-3d;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 10px 22px -10px rgba(8, 45, 26, 0.32),
+    3px 0 0 0 rgba(250, 248, 240, 0.9),
+    5px 0 0 0 rgba(203, 218, 208, 0.85);
 }
 
 .group:hover .book-3d {
-  transform: rotateY(-9deg) rotateX(2deg) translateY(-4px);
-  box-shadow: 12px 18px 30px -10px rgba(11, 59, 34, 0.38),
-    4px 0 0 0 rgba(255, 255, 255, 0.88),
-    7px 0 0 0 rgba(215, 229, 220, 0.9);
+  transform: rotateY(-12deg) rotateX(2.5deg) translateY(-6px);
+  box-shadow:
+    16px 22px 34px -12px rgba(8, 45, 26, 0.45),
+    4px 0 0 0 rgba(255, 252, 240, 0.95),
+    7px 0 0 0 rgba(212, 160, 23, 0.55),
+    10px 0 0 0 rgba(203, 218, 208, 0.9);
 }
 
 .book-sheen {
   background: linear-gradient(
     115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.22) 48%,
-    rgba(250, 204, 21, 0.14) 55%,
-    transparent 75%
+    transparent 18%,
+    rgba(255, 255, 255, 0.22) 46%,
+    rgba(250, 204, 21, 0.2) 55%,
+    transparent 76%
   );
-  transform: translateX(-120%);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-125%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group:hover .book-sheen {
-  transform: translateX(130%);
+  transform: translateX(135%);
 }
 
-/* Premium Elevated Card Glow */
+/* Ornate Elevated Card Glow with Gilded Rim */
 .card-elevated {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.32s ease;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.34s ease;
 }
 
 .card-elevated:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 34px -14px rgba(11, 59, 34, 0.18),
-    0 0 0 1px rgba(0, 143, 57, 0.22);
+  transform: translateY(-5px);
+  box-shadow:
+    0 22px 38px -16px rgba(8, 45, 26, 0.22),
+    0 0 0 1px rgba(212, 160, 23, 0.45);
 }
 
-/* Animated gradient text for Hero highlight */
+/* Gold-emerald editorial gradient text */
 .text-brand-gradient {
-  background: linear-gradient(120deg, #008f39 0%, #059669 45%, #ca8a04 100%);
+  background: linear-gradient(115deg, #007830 0%, #009c3f 42%, #ca8a04 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(120deg, #fde047 0%, #facc15 48%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Realistic gallery bookshelf ledge */
+.bookshelf-ledge {
+  background: linear-gradient(180deg, #e7efe9 0%, #d4e3d9 45%, #b9d0c1 100%);
+  box-shadow:
+    0 10px 20px -10px rgba(8, 45, 26, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 /* Respect accessibility motion preferences */
@@ -258,12 +314,13 @@
   .animate-aurora,
   .animate-aurora-reverse,
   .animate-float-gentle,
+  .animate-slow-spin,
   .animate-marquee {
     animation: none !important;
   }
 }
 
-/* Custom scrollbar in club green */
+/* Custom scrollbar in club green & gold */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -272,7 +329,7 @@
   background: #eaf3ed;
 }
 ::-webkit-scrollbar-thumb {
-  background: #9ac2a8;
+  background: #8db99d;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {

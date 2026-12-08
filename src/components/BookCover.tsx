@@ -25,12 +25,13 @@ export function BookCover({
   if (coverImage) {
     return (
       <div className={`book-stage ${className}`}>
-        <div className="book-3d relative h-full w-full overflow-hidden rounded-xl bg-[#E4F0E8] shadow-md">
+        <div className="book-3d relative h-full w-full overflow-hidden rounded-xl bg-[#E4F0E8]">
           <img
             src={coverImage}
             alt={title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/30 via-white/10 to-transparent" />
           <div className="book-sheen pointer-events-none absolute inset-0" />
         </div>
       </div>
@@ -42,36 +43,50 @@ export function BookCover({
   return (
     <div className={`book-stage ${className}`}>
       <div
-        className={`book-3d relative h-full w-full overflow-hidden rounded-xl shadow-md select-none flex flex-col justify-between text-white ${
+        className={`book-3d relative h-full w-full overflow-hidden rounded-xl select-none flex flex-col justify-between text-white ${
           compact ? "p-2.5" : "p-4"
         }`}
         style={{
-          background: `linear-gradient(145deg, ${bg} 0%, #072616 100%)`,
+          background: `radial-gradient(circle at 80% 15%, rgba(250, 204, 21, 0.16), transparent 50%), linear-gradient(150deg, ${bg} 0%, #051D10 100%)`,
         }}
       >
-        {/* Book spine crease highlight */}
+        {/* Classic bound book spine ridges & crease */}
         <div
-          className={`pointer-events-none absolute inset-y-0 left-0 bg-gradient-to-r from-black/40 via-white/15 to-transparent ${
-            compact ? "w-2" : "w-3.5"
+          className={`pointer-events-none absolute inset-y-0 left-0 bg-gradient-to-r from-black/45 via-white/15 to-transparent ${
+            compact ? "w-2.5" : "w-4"
           }`}
         />
-        {/* Subtle gold & white editorial frame */}
+        {!compact && (
+          <>
+            <div className="pointer-events-none absolute left-0 top-8 h-px w-3.5 bg-[#FACC15]/55" />
+            <div className="pointer-events-none absolute left-0 bottom-8 h-px w-3.5 bg-[#FACC15]/55" />
+            {/* Gold foil bookmark ribbon tab */}
+            <div className="pointer-events-none absolute top-0 right-5 h-6 w-3 bg-gradient-to-b from-[#FACC15] to-[#CA8A04] shadow-sm [clip-path:polygon(0_0,100%_0,100%_100%,50%_74%,0_100%)]" />
+          </>
+        )}
+
+        {/* Double embossed gold-foil editorial bookplate border */}
         <div
-          className={`pointer-events-none absolute rounded-lg border border-[#FACC15]/25 ${
+          className={`pointer-events-none absolute rounded-lg border border-[#FACC15]/40 ${
             compact ? "inset-1.5" : "inset-2.5"
           }`}
         />
-        {/* Diagonal moving light sheen on hover */}
+        {!compact && (
+          <div className="pointer-events-none absolute inset-[13px] rounded-[6px] border border-white/12" />
+        )}
+
+        {/* Specular light sheen sweep on hover */}
         <div className="book-sheen pointer-events-none absolute inset-0" />
 
+        {/* Header code + icon */}
         <div
           className={`relative z-10 flex items-center justify-between gap-1 ${
-            compact ? "pl-1" : "pl-2"
+            compact ? "pl-1" : "pl-2.5 pr-4"
           }`}
         >
           <span
-            className={`inline-block rounded-full bg-white/15 font-semibold tracking-wider uppercase backdrop-blur-xs ${
-              compact ? "px-1.5 py-0.5 text-[8px]" : "px-2 py-0.5 text-[10px]"
+            className={`inline-block rounded-full border border-[#FACC15]/35 bg-black/20 font-semibold tracking-wider uppercase backdrop-blur-xs ${
+              compact ? "px-1.5 py-0.5 text-[8px]" : "px-2.5 py-0.5 text-[10px]"
             }`}
           >
             {code}
@@ -81,34 +96,41 @@ export function BookCover({
           />
         </div>
 
-        <div className={`relative z-10 my-auto ${compact ? "py-1 pl-1" : "py-3 pl-2"}`}>
+        {/* Center gilded medallion title */}
+        <div className={`relative z-10 my-auto ${compact ? "py-1 pl-1" : "py-3 pl-2.5 pr-1"}`}>
           {!compact && (
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#FACC15] font-semibold mb-1.5 line-clamp-1">
-              {category}
-            </p>
+            <div className="mb-2 flex items-center gap-1.5">
+              <span className="h-px w-3 bg-[#FACC15]/70" />
+              <p className="text-[10px] uppercase tracking-[0.15em] text-[#FACC15] font-bold line-clamp-1">
+                {category}
+              </p>
+            </div>
           )}
           <h4
-            className={`font-editorial font-bold leading-snug text-white ${
-              compact ? "text-[11px] line-clamp-3" : "text-base sm:text-lg line-clamp-3"
+            className={`font-editorial font-bold leading-snug text-white drop-shadow-xs ${
+              compact ? "text-[11px] line-clamp-3" : "text-base sm:text-[17px] line-clamp-3"
             }`}
           >
             {title}
           </h4>
         </div>
 
+        {/* Footer author + BAM gold seal */}
         <div
-          className={`relative z-10 border-t border-white/15 flex items-center justify-between gap-1 ${
-            compact ? "pl-1 pt-1" : "pl-2 pt-2"
+          className={`relative z-10 border-t border-[#FACC15]/25 flex items-center justify-between gap-1 ${
+            compact ? "pl-1 pt-1" : "pl-2.5 pt-2"
           }`}
         >
           <span
-            className={`text-white/85 truncate ${compact ? "text-[9px]" : "text-xs"}`}
+            className={`text-emerald-50/90 truncate font-medium ${
+              compact ? "text-[9px]" : "text-xs"
+            }`}
           >
             {author}
           </span>
           {!compact && (
-            <span className="text-[9px] tracking-widest uppercase text-[#FACC15]/80 shrink-0 font-bold">
-              BAM MTA
+            <span className="text-[9px] tracking-[0.2em] uppercase text-[#FACC15] shrink-0 font-extrabold">
+              BAM • MTA
             </span>
           )}
         </div>

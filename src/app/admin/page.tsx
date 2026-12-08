@@ -16,6 +16,10 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useApp } from "@/components/Providers";
+import {
+  CornerFiligree,
+  LotusRosetteWatermark,
+} from "@/components/ClubOrnaments";
 import { AnimatedCounter, SpotlightCard } from "@/components/MotionPrimitives";
 import { formatVND } from "@/lib/format";
 import {
@@ -129,11 +133,11 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-7">
-      {/* Executive Dark Forest Green Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B3B22] via-[#11502F] to-[#0B3B22] p-6 sm:p-8 text-white shadow-xl border-b-4 border-[#FACC15] animate-fade-up">
-        {/* Ambient moving glows */}
-        <div className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-[#FACC15]/15 blur-3xl animate-aurora" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-[#008F39]/30 blur-3xl animate-aurora-reverse" />
+      {/* Executive Dark Forest Green Hero Banner with Ornate Filigree */}
+      <div className="relative overflow-hidden rounded-3xl bg-emerald-lattice p-6 sm:p-8 text-white shadow-xl border-2 border-[#082D1A] border-b-4 border-b-[#FACC15] animate-fade-up">
+        <CornerFiligree color="rgba(250, 204, 21, 0.55)" size={24} inset="inset-3" />
+        <LotusRosetteWatermark className="pointer-events-none absolute -right-14 -top-14 h-64 w-64 text-[#FACC15]/12 animate-slow-spin" />
+        <div className="pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-[#008F39]/25 blur-3xl animate-aurora-reverse" />
 
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
