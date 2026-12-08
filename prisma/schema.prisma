@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String              @id @default(cuid())
+  email              String              @unique
+  passwordHash       String
+  fullName           String
+  studentCode        String              @default("")
+  unit               String              @default("")
+  phone              String              @default("")
+  role               String              @default("MEMBER") // MEMBER | ADMIN
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  sessions           Session[]
+  borrowRecords      BorrowRecord[]
+  orders             Order[]
+  eventRegistrations EventRegistration[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Book {
+  id              String         @id @default(cuid())
+  code            String         @unique
+  title           String
+  author          String
+  category        String
+  publisher       String         @default("")
+  publishYear     Int?
+  pages           Int?
+  description     String         @default("")
+  coverImage      String         @default("")
+  accentColor     String         @default("#0F2942")
+  totalCopies     Int            @default(1)
+  availableCopies Int            @default(1)
+  shelfLocation   String         @default("Tủ A1 - Phòng 412, Tầng 4, S9 mới")
+  featured        Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  borrowRecords   BorrowRecord[]
+}
+
+model BorrowRecord {
+  id                String    @id @default(cuid())
+  code              String    @unique
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookId            String
+  book              Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  status            String    @default("PENDING") // PENDING | BORROWED | RETURN_REQUESTED | RETURNED | REJECTED | CANCELLED
+  durationDays      Int       @default(14)
+  pickupDate        DateTime?
+  borrowDate        DateTime?
+  dueDate           DateTime?
+  returnRequestedAt DateTime?
+  returnedAt        DateTime?
+  memberNote        String    @default("")
+  adminNote         String    @default("")
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model Event {
+  id              String              @id @default(cuid())
+  slug            String              @unique
+  title           String
+  category        String              @default("Hoạt động CLB")
+  summary         String
+  content         String
+  coverImage      String              @default("/images/event-bookfair.jpg")
+  eventDate       DateTime
+  endTime         String              @default("")
+  location        String
+  status          String              @default("UPCOMING") // UPCOMING | ONGOING | PAST
+  maxParticipants Int?
+  featured        Boolean             @default(false)
+  facebookPostUrl String              @default("https://www.facebook.com/sachvahanhdongHVKTQS")
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  registrations   EventRegistration[]
+}
+
+model EventRegistration {
+  id          String   @id @default(cuid())
+  eventId     String
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  fullName    String
+  studentCode String   @default("")
+  unit        String   @default("")
+  phone       String
+  email       String   @default("")
+  note        String   @default("")
+  createdAt   DateTime @default(now())
+}
+
+model Product {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  name          String
+  category      String      @default("KEYCHAIN") // KEYCHAIN | LIXI | COMBO
+  price         Int
+  originalPrice Int?
+  description   String
+  image         String
+  stock         Int         @default(20)
+  badge         String      @default("")
+  featured      Boolean     @default(false)
+  active        Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  orderItems    OrderItem[]
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderCode       String      @unique
+  userId          String?
+  user            User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName    String
+  studentCode     String      @default("")
+  unit            String      @default("")
+  phone           String
+  deliveryMethod  String      @default("PICKUP_CLUB") // PICKUP_CLUB | DELIVERY
+  deliveryAddress String      @default("")
+  paymentMethod   String      @default("VIETQR") // VIETQR | COD
+  paymentStatus   String      @default("UNPAID") // UNPAID | PAID
+  orderStatus     String      @default("PENDING") // PENDING | CONFIRMED | READY | COMPLETED | CANCELLED
+  totalAmount     Int
+  note            String      @default("")
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  productName String
+  unitPrice   Int
+  quantity    Int
+}
