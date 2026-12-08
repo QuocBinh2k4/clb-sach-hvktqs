@@ -111,7 +111,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-[#FACC15] shrink-0" />
-                <span className="break-all">{CLUB_INFO.email}</span>
+                <span className="text-xs whitespace-nowrap">{CLUB_INFO.email}</span>
               </li>
             </ul>
             <div className="relative mt-4 rounded-xl bg-white/[0.08] border border-[#FACC15]/35 p-3.5 text-xs text-emerald-100">

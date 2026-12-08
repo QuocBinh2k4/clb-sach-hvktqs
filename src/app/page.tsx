@@ -186,8 +186,8 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                {/* Overlapping Tilted Secondary Photo Card (Magazine Depth) */}
-                <div className="hidden md:block absolute -left-6 bottom-16 z-20 w-44 rounded-2xl bg-white p-1.5 shadow-2xl ring-1 ring-[#D4A017]/60 -rotate-3 transition-transform duration-500 hover:rotate-0 hover:scale-105">
+                {/* Overlapping Tilted Secondary Photo Card (Magazine Depth — positioned clear of bottom bar) */}
+                <div className="hidden md:block absolute -left-5 -top-4 z-20 w-44 rounded-2xl bg-white p-1.5 shadow-2xl ring-1 ring-[#D4A017]/65 -rotate-3 transition-transform duration-500 hover:rotate-0 hover:scale-105">
                   <img
                     src="/images/events/dem-sach-khi-gio-thay-mau.jpg"
                     alt="Đêm Sách Khi Gió Thay Màu - BAM HVKTQS"

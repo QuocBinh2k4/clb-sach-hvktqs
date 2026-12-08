@@ -23,19 +23,43 @@ export function RevealOnScroll({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const revealIfInOrAboveView = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 140) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfInOrAboveView()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 140) {
             setVisible(true);
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.01, rootMargin: "140px 0px 140px 0px" }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const onScroll = () => {
+      if (revealIfInOrAboveView()) {
+        window.removeEventListener("scroll", onScroll);
+        observer.disconnect();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const hiddenTransform = {
