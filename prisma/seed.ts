@@ -10,19 +10,19 @@ function hashPassword(password: string): string {
 }
 
 async function main() {
-  console.log("Seeding database for CLB Sách và Hành động - HVKTQS...");
+  console.log("Seeding PostgreSQL database for CLB Sách & Hành Động HVKTQS (BAM)...");
 
-  // 1. Users (Admin + Demo Member)
+  // 1. Default Admin & Demo Member (safe idempotent upsert)
   const admin = await prisma.user.upsert({
     where: { email: "admin@bnamta.edu.vn" },
     update: {},
     create: {
       email: "admin@bnamta.edu.vn",
       passwordHash: hashPassword("Admin@123"),
-      fullName: "Ban Chủ Nhiệm BNA HVKTQS",
+      fullName: "Ban Chủ Nhiệm BAM HVKTQS",
       studentCode: "BCN-001",
-      unit: "Ban Chủ nhiệm CLB Sách & Hành động",
-      phone: "0368236236",
+      unit: "Ban Chủ nhiệm CLB Sách & Hành động HVKTQS",
+      phone: "0862711223",
       role: "ADMIN",
     },
   });
@@ -41,413 +41,448 @@ async function main() {
     },
   });
 
-  // 2. Books
-  const booksData = [
-    {
-      code: "BNA-001",
-      title: "Nhà Giả Kim",
-      author: "Paulo Coelho",
-      category: "Văn học",
-      publisher: "NXB Hội Nhà Văn",
-      publishYear: 2020,
-      pages: 227,
-      description:
-        "Hành trình theo đuổi vận mệnh và lắng nghe trái tim của chàng chăn cừu Santiago. Tác phẩm kinh điển truyền cảm hứng hành động cho hàng triệu bạn trẻ trên thế giới.",
-      accentColor: "#C2410C",
-      totalCopies: 5,
-      availableCopies: 4,
-      shelfLocation: "Tủ A1 - Ngăn Văn học",
-      featured: true,
-    },
-    {
-      code: "BNA-002",
-      title: "Thói Quen Nguyên Tử (Atomic Habits)",
-      author: "James Clear",
-      category: "Kỹ năng sống",
-      publisher: "NXB Thế Giới",
-      publishYear: 2022,
-      pages: 384,
-      description:
-        "Phương pháp khoa học giúp xây dựng thói quen tốt và loại bỏ thói quen xấu thông qua những cải thiện nhỏ 1% mỗi ngày — cực kỳ phù hợp với nhịp sống kỷ luật của học viên kỹ thuật.",
-      accentColor: "#0F2942",
-      totalCopies: 6,
-      availableCopies: 4,
-      shelfLocation: "Tủ B1 - Ngăn Kỹ năng",
-      featured: true,
-    },
-    {
-      code: "BNA-003",
-      title: "Điện Biên Phủ - Điểm Hẹn Lịch Sử",
-      author: "Đại tướng Võ Nguyên Giáp",
-      category: "Lịch sử - Quân sự",
-      publisher: "NXB Quân đội Nhân dân",
-      publishYear: 2021,
-      pages: 412,
-      description:
-        "Tập hồi ức lịch sử sâu sắc tái hiện nghệ thuật chỉ đạo chiến lược và tinh thần quyết chiến quyết thắng của quân dân ta trong chiến dịch lịch sử Điện Biên Phủ.",
-      accentColor: "#991B1B",
-      totalCopies: 4,
-      availableCopies: 4,
-      shelfLocation: "Tủ C1 - Lịch sử & Quân sự",
-      featured: true,
-    },
-    {
-      code: "BNA-004",
-      title: "Sapiens: Lược Sử Loài Người",
-      author: "Yuval Noah Harari",
-      category: "Khoa học - Công nghệ",
-      publisher: "NXB Tri Thức",
-      publishYear: 2021,
-      pages: 554,
-      description:
-        "Góc nhìn toàn cảnh đầy lôi cuốn về hành trình tiến hóa của loài người từ Cách mạng Nhận thức, Nông nghiệp đến Khoa học Công nghệ hiện đại.",
-      accentColor: "#1E3A5F",
-      totalCopies: 4,
-      availableCopies: 3,
-      shelfLocation: "Tủ D1 - Khoa học & Tri thức",
-      featured: true,
-    },
-    {
-      code: "BNA-005",
-      title: "Tư Duy Nhanh Và Chậm",
-      author: "Daniel Kahneman",
-      category: "Tâm lý học",
-      publisher: "NXB Thế Giới",
-      publishYear: 2021,
-      pages: 610,
-      description:
-        "Công trình đoạt giải Nobel khám phá hai hệ thống tư duy chi phối mọi quyết định của con người và cách vượt qua các thiên kiến nhận thức.",
-      accentColor: "#334155",
-      totalCopies: 3,
-      availableCopies: 2,
-      shelfLocation: "Tủ B2 - Tư duy & Tâm lý",
-      featured: true,
-    },
-    {
-      code: "BNA-006",
-      title: "Đắc Nhân Tâm",
-      author: "Dale Carnegie",
-      category: "Kỹ năng sống",
-      publisher: "NXB Tổng Hợp TP.HCM",
-      publishYear: 2022,
-      pages: 320,
-      description:
-        "Nghệ thuật giao tiếp, lắng nghe và ứng xử khéo léo để xây dựng niềm tin, làm việc nhóm hiệu quả và lan tỏa giá trị tích cực.",
-      accentColor: "#B45309",
-      totalCopies: 5,
-      availableCopies: 5,
-      shelfLocation: "Tủ B1 - Ngăn Kỹ năng",
-      featured: false,
-    },
-    {
-      code: "BNA-007",
-      title: "Clean Code - Mã Sạch",
-      author: "Robert C. Martin",
-      category: "Khoa học - Công nghệ",
-      publisher: "NXB Thông tin & Truyền thông",
-      publishYear: 2023,
-      pages: 464,
-      description:
-        "Cuốn sách gối đầu giường của sinh viên kỹ thuật phần mềm và CNTT HVKTQS về tư duy viết mã rõ ràng, dễ bảo trì và chuẩn mực kỹ nghệ.",
-      accentColor: "#0F766E",
-      totalCopies: 4,
-      availableCopies: 3,
-      shelfLocation: "Tủ D2 - Công nghệ & Kỹ thuật",
-      featured: true,
-    },
-    {
-      code: "BNA-008",
-      title: "Tuổi Trẻ Đáng Giá Bao Nhiêu",
-      author: "Rosie Nguyễn",
-      category: "Kỹ năng sống",
-      publisher: "NXB Hội Nhà Văn",
-      publishYear: 2020,
-      pages: 285,
-      description:
-        "Những chia sẻ gần gũi về việc học, đọc sách, đi và trải nghiệm dành cho người trẻ Việt Nam đang tìm kiếm định hướng cho bản thân.",
-      accentColor: "#EA580C",
-      totalCopies: 4,
-      availableCopies: 4,
-      shelfLocation: "Tủ B1 - Ngăn Kỹ năng",
-      featured: false,
-    },
-    {
-      code: "BNA-009",
-      title: "Binh Pháp Tôn Tử",
-      author: "Tôn Vũ",
-      category: "Lịch sử - Quân sự",
-      publisher: "NXB Hồng Đức",
-      publishYear: 2020,
-      pages: 256,
-      description:
-        "Bộ sách quân sự cổ điển tinh hoa về chiến lược, tổ chức, nắm bắt thời cơ và tư duy quản trị không chỉ trong quân sự mà cả đời sống hiện đại.",
-      accentColor: "#7C2D12",
-      totalCopies: 3,
-      availableCopies: 3,
-      shelfLocation: "Tủ C1 - Lịch sử & Quân sự",
-      featured: false,
-    },
-    {
-      code: "BNA-010",
-      title: "Cây Cam Ngọt Của Tôi",
-      author: "José Mauro de Vasconcelos",
-      category: "Văn học",
-      publisher: "NXB Hội Nhà Văn",
-      publishYear: 2021,
-      pages: 244,
-      description:
-        "Câu chuyện cảm động về cậu bé Zezé thông minh, nhạy cảm và tình bạn diệu kỳ với cây cam ngọt trong khu vườn tuổi thơ.",
-      accentColor: "#D97706",
-      totalCopies: 4,
-      availableCopies: 4,
-      shelfLocation: "Tủ A1 - Ngăn Văn học",
-      featured: false,
-    },
-    {
-      code: "BNA-011",
-      title: "Tâm Lý Học Về Tiền",
-      author: "Morgan Housel",
-      category: "Tư duy - Kinh tế",
-      publisher: "NXB Dân Trí",
-      publishYear: 2022,
-      pages: 342,
-      description:
-        "19 câu chuyện ngắn gọn nhưng sâu sắc về cách con người suy nghĩ về tiền bạc, tiết kiệm và đưa ra quyết định tài chính khôn ngoan từ thời sinh viên.",
-      accentColor: "#1D4ED8",
-      totalCopies: 3,
-      availableCopies: 3,
-      shelfLocation: "Tủ B3 - Kinh tế & Quản trị",
-      featured: false,
-    },
-    {
-      code: "BNA-012",
-      title: "Làm Ra Làm, Chơi Ra Chơi (Deep Work)",
-      author: "Cal Newport",
-      category: "Tư duy - Kinh tế",
-      publisher: "NXB Công Thương",
-      publishYear: 2022,
-      pages: 336,
-      description:
-        "Nghệ thuật rèn luyện sự tập trung sâu trong thế giới đầy xao nhãng để học tập hiệu quả và tạo ra những thành quả vượt trội.",
-      accentColor: "#1E293B",
-      totalCopies: 3,
-      availableCopies: 3,
-      shelfLocation: "Tủ B2 - Tư duy & Tâm lý",
-      featured: false,
-    },
-  ];
-
+  // 2. Books (only seed if empty so admin edits on production are never overwritten)
+  const existingBooks = await prisma.book.count();
   const seededBooks: Record<string, string> = {};
-  for (const b of booksData) {
-    const book = await prisma.book.upsert({
-      where: { code: b.code },
-      update: {},
-      create: b,
-    });
-    seededBooks[b.code] = book.id;
+
+  if (existingBooks === 0) {
+    const booksData = [
+      {
+        code: "BNA-001",
+        title: "Nhà Giả Kim",
+        author: "Paulo Coelho",
+        category: "Văn học",
+        publisher: "NXB Hội Nhà Văn",
+        publishYear: 2020,
+        pages: 227,
+        description:
+          "Hành trình theo đuổi vận mệnh và lắng nghe trái tim của chàng chăn cừu Santiago. Tác phẩm kinh điển truyền cảm hứng hành động cho hàng triệu bạn trẻ trên thế giới.",
+        accentColor: "#008F39",
+        totalCopies: 5,
+        availableCopies: 4,
+        shelfLocation: "Tủ A1 - Phòng 412, Tầng 4, S9 mới",
+        featured: true,
+      },
+      {
+        code: "BNA-002",
+        title: "Thói Quen Nguyên Tử (Atomic Habits)",
+        author: "James Clear",
+        category: "Kỹ năng sống",
+        publisher: "NXB Thế Giới",
+        publishYear: 2022,
+        pages: 384,
+        description:
+          "Phương pháp khoa học giúp xây dựng thói quen tốt và loại bỏ thói quen xấu thông qua những cải thiện nhỏ 1% mỗi ngày — cực kỳ phù hợp với nhịp sống kỷ luật của học viên kỹ thuật.",
+        accentColor: "#0B3B22",
+        totalCopies: 6,
+        availableCopies: 4,
+        shelfLocation: "Tủ B1 - Phòng 412, Tầng 4, S9 mới",
+        featured: true,
+      },
+      {
+        code: "BNA-003",
+        title: "Điện Biên Phủ - Điểm Hẹn Lịch Sử",
+        author: "Đại tướng Võ Nguyên Giáp",
+        category: "Lịch sử - Quân sự",
+        publisher: "NXB Quân đội Nhân dân",
+        publishYear: 2021,
+        pages: 412,
+        description:
+          "Tập hồi ức lịch sử sâu sắc tái hiện nghệ thuật chỉ đạo chiến lược và tinh thần quyết chiến quyết thắng của quân dân ta trong chiến dịch lịch sử Điện Biên Phủ.",
+        accentColor: "#991B1B",
+        totalCopies: 4,
+        availableCopies: 4,
+        shelfLocation: "Tủ C1 - Phòng 412, Tầng 4, S9 mới",
+        featured: true,
+      },
+      {
+        code: "BNA-004",
+        title: "Sapiens: Lược Sử Loài Người",
+        author: "Yuval Noah Harari",
+        category: "Khoa học - Công nghệ",
+        publisher: "NXB Tri Thức",
+        publishYear: 2021,
+        pages: 554,
+        description:
+          "Góc nhìn toàn cảnh đầy lôi cuốn về hành trình tiến hóa của loài người từ Cách mạng Nhận thức, Nông nghiệp đến Khoa học Công nghệ hiện đại.",
+        accentColor: "#14532D",
+        totalCopies: 4,
+        availableCopies: 3,
+        shelfLocation: "Tủ D1 - Phòng 412, Tầng 4, S9 mới",
+        featured: true,
+      },
+      {
+        code: "BNA-005",
+        title: "Tư Duy Nhanh Và Chậm",
+        author: "Daniel Kahneman",
+        category: "Tâm lý học",
+        publisher: "NXB Thế Giới",
+        publishYear: 2021,
+        pages: 610,
+        description:
+          "Công trình đoạt giải Nobel khám phá hai hệ thống tư duy chi phối mọi quyết định của con người và cách vượt qua các thiên kiến nhận thức.",
+        accentColor: "#1E3A5F",
+        totalCopies: 3,
+        availableCopies: 2,
+        shelfLocation: "Tủ B2 - Phòng 412, Tầng 4, S9 mới",
+        featured: true,
+      },
+      {
+        code: "BNA-006",
+        title: "Đắc Nhân Tâm",
+        author: "Dale Carnegie",
+        category: "Kỹ năng sống",
+        publisher: "NXB Tổng Hợp TP.HCM",
+        publishYear: 2022,
+        pages: 320,
+        description:
+          "Nghệ thuật giao tiếp, lắng nghe và ứng xử khéo léo để xây dựng niềm tin, làm việc nhóm hiệu quả và lan tỏa giá trị tích cực.",
+        accentColor: "#B45309",
+        totalCopies: 5,
+        availableCopies: 5,
+        shelfLocation: "Tủ B1 - Phòng 412, Tầng 4, S9 mới",
+        featured: false,
+      },
+      {
+        code: "BNA-007",
+        title: "Clean Code - Mã Sạch",
+        author: "Robert C. Martin",
+        category: "Khoa học - Công nghệ",
+        publisher: "NXB Thông tin & Truyền thông",
+        publishYear: 2023,
+        pages: 464,
+        description:
+          "Cuốn sách gối đầu giường của sinh viên kỹ thuật phần mềm và CNTT HVKTQS về tư duy viết mã rõ ràng, dễ bảo trì và chuẩn mực kỹ nghệ.",
+        accentColor: "#047857",
+        totalCopies: 4,
+        availableCopies: 3,
+        shelfLocation: "Tủ D2 - Phòng 412, Tầng 4, S9 mới",
+        featured: true,
+      },
+      {
+        code: "BNA-008",
+        title: "Tuổi Trẻ Đáng Giá Bao Nhiêu",
+        author: "Rosie Nguyễn",
+        category: "Kỹ năng sống",
+        publisher: "NXB Hội Nhà Văn",
+        publishYear: 2020,
+        pages: 285,
+        description:
+          "Những chia sẻ gần gũi về việc học, đọc sách, đi và trải nghiệm dành cho người trẻ Việt Nam đang tìm kiếm định hướng cho bản thân.",
+        accentColor: "#065F46",
+        totalCopies: 4,
+        availableCopies: 4,
+        shelfLocation: "Tủ B1 - Phòng 412, Tầng 4, S9 mới",
+        featured: false,
+      },
+      {
+        code: "BNA-009",
+        title: "Binh Pháp Tôn Tử",
+        author: "Tôn Vũ",
+        category: "Lịch sử - Quân sự",
+        publisher: "NXB Hồng Đức",
+        publishYear: 2020,
+        pages: 256,
+        description:
+          "Bộ sách quân sự cổ điển tinh hoa về chiến lược, tổ chức, nắm bắt thời cơ và tư duy quản trị không chỉ trong quân sự mà cả đời sống hiện đại.",
+        accentColor: "#7C2D12",
+        totalCopies: 3,
+        availableCopies: 3,
+        shelfLocation: "Tủ C1 - Phòng 412, Tầng 4, S9 mới",
+        featured: false,
+      },
+      {
+        code: "BNA-010",
+        title: "Cây Cam Ngọt Của Tôi",
+        author: "José Mauro de Vasconcelos",
+        category: "Văn học",
+        publisher: "NXB Hội Nhà Văn",
+        publishYear: 2021,
+        pages: 244,
+        description:
+          "Câu chuyện cảm động về cậu bé Zezé thông minh, nhạy cảm và tình bạn diệu kỳ với cây cam ngọt trong khu vườn tuổi thơ.",
+        accentColor: "#CA8A04",
+        totalCopies: 4,
+        availableCopies: 4,
+        shelfLocation: "Tủ A1 - Phòng 412, Tầng 4, S9 mới",
+        featured: false,
+      },
+      {
+        code: "BNA-011",
+        title: "Tâm Lý Học Về Tiền",
+        author: "Morgan Housel",
+        category: "Tư duy - Kinh tế",
+        publisher: "NXB Dân Trí",
+        publishYear: 2022,
+        pages: 342,
+        description:
+          "19 câu chuyện ngắn gọn nhưng sâu sắc về cách con người suy nghĩ về tiền bạc, tiết kiệm và đưa ra quyết định tài chính khôn ngoan từ thời sinh viên.",
+        accentColor: "#115E59",
+        totalCopies: 3,
+        availableCopies: 3,
+        shelfLocation: "Tủ B3 - Phòng 412, Tầng 4, S9 mới",
+        featured: false,
+      },
+      {
+        code: "BNA-012",
+        title: "Làm Ra Làm, Chơi Ra Chơi (Deep Work)",
+        author: "Cal Newport",
+        category: "Tư duy - Kinh tế",
+        publisher: "NXB Công Thương",
+        publishYear: 2022,
+        pages: 336,
+        description:
+          "Nghệ thuật rèn luyện sự tập trung sâu trong thế giới đầy xao nhãng để học tập hiệu quả và tạo ra những thành quả vượt trội.",
+        accentColor: "#0F3D2E",
+        totalCopies: 3,
+        availableCopies: 3,
+        shelfLocation: "Tủ B2 - Phòng 412, Tầng 4, S9 mới",
+        featured: false,
+      },
+    ];
+
+    for (const b of booksData) {
+      const book = await prisma.book.create({ data: b });
+      seededBooks[b.code] = book.id;
+    }
   }
 
-  // 3. Events
-  const eventsData = [
-    {
-      slug: "ngay-hoi-doi-sach-va-goc-doc-mta-2026",
-      title: "Ngày Hội Đổi Sách & Góc Đọc Tri Thức MTA 2026",
-      category: "Hội sách",
-      summary:
-        "Mang sách cũ đến đổi lấy sách mới, trải nghiệm không gian đọc sách ngoài trời và nhận bookmark miễn phí từ CLB Sách và Hành động HVKTQS.",
-      content: `Ngày Hội Đổi Sách & Góc Đọc Tri Thức là sự kiện thường niên lớn nhất của CLB Sách và Hành động - Học viện Kỹ thuật Quân sự nhằm lan tỏa văn hóa đọc đến toàn thể học viên, sinh viên trong Học viện.
+  // 3. Real BAM HVKTQS Events (only seed if empty)
+  const existingEvents = await prisma.event.count();
+  let firstEventId: string | null = null;
 
-Tại sự kiện, bạn sẽ được trải nghiệm:
-- Khu vực Đổi Sách Xanh: Mang những cuốn sách bạn đã đọc để quy đổi lấy phiếu nhận sách mới từ hơn 500 đầu sách tuyển chọn.
-- Góc Đọc Thư Giãn: Không gian đọc sách ngoài trời kèm trà ấm miễn phí, check-in nhận bookmark thiết kế độc quyền BNA MTA.
-- Minigame "Đoán tên sách - Rinh quà chất": Cơ hội nhận móc khóa CLB và bộ bao lì xì Tết gây quỹ hoàn toàn miễn phí.
-- Góc đăng ký thẻ bạn đọc & mượn sách trực tiếp ngay trên website CLB.
+  if (existingEvents === 0) {
+    const eventsData = [
+      {
+        slug: "dem-sach-pho-thi-hoan-ca-bam-hvktqs",
+        title: 'Đêm Sách "Phố Thị Hoan Ca" — Không Gian Đọc & Chia Sẻ Tri Thức BAM',
+        category: "Đêm Sách",
+        summary:
+          "Chương trình Đêm Sách truyền thống của CLB Sách & Hành Động HVKTQS (BAM) mang đến không gian thưởng sách, giao lưu diễn giả, acoustic và kết nối bạn đọc Học viện.",
+        content: `Đêm Sách là hoạt động thương hiệu đậm bản sắc của CLB Sách & Hành Động Học viện Kỹ thuật Quân sự (BAM), nơi những người trẻ yêu tri thức cùng tạm gác nhịp sống vội vã để lắng nghe những trang sách hay và câu chuyện truyền cảm hứng.
 
-Mọi nguồn quỹ thu được từ gian hàng móc khóa và lì xì tại sự kiện sẽ dùng để bổ sung thêm đầu sách mới cho tủ sách dùng chung của Học viện.`,
-      coverImage: "/images/event-bookfair.jpg",
-      eventDate: new Date("2026-12-20T08:00:00+07:00"),
-      endTime: "17:00",
-      location: "Sân nhà H1 - Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)",
-      status: "UPCOMING",
-      maxParticipants: 200,
-      featured: true,
-      facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
-    },
-    {
-      slug: "toa-dam-doc-sach-thoi-ai-ky-su-tuong-lai",
-      title: 'Tọa Đàm: "Đọc Sách Thời AI — Bản Lĩnh Kỹ Sư Tương Lai"',
-      category: "Tọa đàm",
-      summary:
-        "Giao lưu cùng giảng viên, cựu học viên và diễn giả khách mời về phương pháp đọc sâu, ghi chép thông minh và tư duy phản biện trong kỷ nguyên AI.",
-      content: `Trong thời đại trí tuệ nhân tạo có thể tóm tắt một cuốn sách trong 5 giây, vì sao chúng ta vẫn cần đọc sách thật sự?
+Đến với Đêm Sách "Phố Thị Hoan Ca", các bạn học viên và sinh viên sẽ được trải nghiệm:
+- Không gian trưng bày & mượn sách miễn phí từ Tủ sách BAM HVKTQS.
+- Phần giao lưu, chia sẻ góc nhìn đọc sâu cùng khách mời và các thế hệ thành viên BAM.
+- Mini-concert acoustic ấm cúng kết hợp các trò chơi đố vui văn học nhận quà tặng độc quyền của CLB.
+- Góc gây quỹ móc khóa & bao lì xì BAM nhằm bổ sung thêm nhiều đầu sách mới cho tủ sách Học viện.`,
+        coverImage: "/images/events/dem-sach-khi-gio-thay-mau.jpg",
+        eventDate: new Date("2026-12-20T18:30:00+07:00"),
+        endTime: "21:30",
+        location: "Sảnh Nhà H3 — Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)",
+        status: "UPCOMING",
+        maxParticipants: 200,
+        featured: true,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
+        slug: "chien-dich-gay-quy-xuan-moc-khoa-va-li-xi-bam-hvktqs",
+        title: "Chiến Dịch Gây Quỹ Mùa Xuân BAM: Móc Khóa & Bao Lì Xì Tri Thức",
+        category: "Gây quỹ CLB",
+        summary:
+          "Đồng hành cùng CLB Sách & Hành Động HVKTQS lan tỏa văn hóa đọc: toàn bộ lợi nhuận từ móc khóa và bao lì xì sẽ bổ sung sách mới cho tủ sách miễn phí của Học viện.",
+        content: `Tiếp nối truyền thống 10 năm xây dựng văn hóa đọc tại Học viện Kỹ thuật Quân sự (10/10/2016 – 2026), CLB Sách & Hành Động HVKTQS (BAM) chính thức mở bán chiến dịch gây quỹ mùa Xuân với các ấn phẩm thiết kế mang đậm dấu ấn BAM & MTA.
 
-CLB Sách và Hành động HVKTQS tổ chức buổi tọa đàm chuyên sâu với sự đồng hành của các giảng viên trẻ và cựu thành viên CLB hiện đang là kỹ sư tại các tập đoàn công nghệ lớn:
-- Phần 1: Đọc sâu vs. Đọc lướt — cách rèn luyện tư duy phản biện mà công cụ tóm tắt không thể thay thế.
-- Phần 2: Chia sẻ bộ phương pháp ghi chép Zettelkasten & biến kiến thức sách thành hành động thực tế.
-- Phần 3: Hỏi đáp trực tiếp & tặng 10 đầu sách công nghệ, kỹ năng cho các bạn đặt câu hỏi ấn tượng nhất.
+Các sản phẩm gây quỹ chính thức:
+1. Móc khóa biểu trưng CLB BAM (Mica cao cấp & Gỗ óc chó khắc laser tinh xảo).
+2. Bộ Bao Lì Xì Tết "Xuân Tri Thức" và "Hành Động Vươn Xa" ép kim sang trọng.
+3. Các gói Combo Tiết Kiệm tặng kèm Bookmark thiết kế riêng của CLB.
 
-Đăng ký giữ chỗ ngay trên website để Ban Tổ chức chuẩn bị tài liệu và đồ uống chu đáo!`,
-      coverImage: "/images/hero-banner.jpg",
-      eventDate: new Date("2026-12-27T18:30:00+07:00"),
-      endTime: "21:00",
-      location: "Hội trường tầng 3 Nhà H9 - Học viện Kỹ thuật Quân sự",
-      status: "UPCOMING",
-      maxParticipants: 120,
-      featured: true,
-      facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
-    },
-    {
-      slug: "chien-dich-gay-quy-li-xi-tet-va-moc-khoa-bna-hvktqs",
-      title: "Chiến Dịch Gây Quỹ Mùa Xuân: Lì Xì Tri Thức & Móc Khóa MTA",
-      category: "Gây quỹ CLB",
-      summary:
-        "Toàn bộ lợi nhuận từ bộ bao lì xì thiết kế độc quyền và móc khóa CLB sẽ được dùng để mua thêm sách mới cho tủ sách miễn phí và quỹ thiện nguyện.",
-      content: `Mỗi dịp cuối năm, CLB Sách và Hành động Học viện Kỹ thuật Quân sự lại khởi động chiến dịch gây quỹ truyền thống với những ấn phẩm thiết kế riêng mang đậm dấu ấn sinh viên MTA.
+Bạn có thể đặt hàng trực tiếp tại mục Cửa hàng ngay trên website, quét mã VietQR tiện lợi hoặc nhận trực tiếp tại Phòng CLB (Phòng 412, Tầng 4, Tòa S9 mới) vào Thứ 7 & Chủ Nhật!`,
+        coverImage: "/images/events/hoi-trai-60-nam-hvktqs-nhom.jpg",
+        eventDate: new Date("2027-01-05T08:00:00+07:00"),
+        endTime: "18:00",
+        location: "Phòng 412, Tầng 4, Tòa S9 mới (T7 & CN) & Cửa hàng trực tuyến",
+        status: "UPCOMING",
+        maxParticipants: 300,
+        featured: true,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
+        slug: "dem-ky-niem-10-nam-tuoi-tre-bam-luu-dau-thanh-xuan",
+        title: 'Đêm Kỷ Niệm 10 Năm Tuổi Trẻ BAM — "Lưu Dấu Thanh Xuân" (2016–2026)',
+        category: "Kỷ niệm CLB",
+        summary:
+          "Cột mốc đáng nhớ đánh dấu hành trình 10 năm (10/10/2016 – 2026) của CLB Sách & Hành Động HVKTQS cùng các thế hệ thành viên, cựu thành viên, BNA Việt Nam và CLB bạn.",
+        content: `Ngày 14/11 vừa qua, Đêm kỷ niệm 10 năm thành lập CLB Sách & Hành Động Học viện Kỹ thuật Quân sự với chủ đề "Lưu Dấu Thanh Xuân" đã diễn ra trong không khí trang trọng, ấm áp và tràn đầy cảm xúc.
 
-Năm nay, CLB giới thiệu 2 bộ sưu tập chính thức:
-1. Bộ Bao Lì Xì "Xuân Tri Thức" & "Hành Động Vươn Xa": Giấy mỹ thuật dày dặn, ép kim sắc nét, họa tiết kết hợp hoa xuân và hình ảnh cuốn sách mở.
-2. Bộ Móc Khóa Biểu Trưng CLB (Mica cao cấp & Gỗ óc chó khắc laser): Món phụ kiện nhỏ gọn mang theo niềm tự hào Học viện và tinh thần yêu sách.
+Hành trình mới đã mở ra — hẹn gặp tất cả mọi người trong thật nhiều dự án sách và sự kiện ý nghĩa sắp tới với tinh thần "Đọc sách — Tư duy để Hành động"!`,
+        coverImage: "/images/events/bam-10-nam-luu-dau-thanh-xuan.jpg",
+        eventDate: new Date("2026-11-14T18:30:00+07:00"),
+        endTime: "21:30",
+        location: "Học viện Kỹ thuật Quân sự — 236 Hoàng Quốc Việt",
+        status: "PAST",
+        maxParticipants: 250,
+        featured: true,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
+        slug: "hoi-trai-ky-niem-60-nam-hvktqs-gian-trai-bam-va-lien-clb",
+        title: "Hội Trại Kỷ Niệm 60 Năm HVKTQS (1966–2026) — Gian Trại BAM & Tiểu Đoàn 3",
+        category: "Hội trại & Giao lưu",
+        summary:
+          "CLB Sách & Hành Động HVKTQS hòa mình vào không khí rộn ràng của Hội trại chào mừng 60 năm Ngày truyền thống Học viện Kỹ thuật Quân sự (28/10/1966 – 28/10/2026).",
+        content: `Hướng tới kỷ niệm 60 năm Ngày truyền thống Học viện Kỹ thuật Quân sự (28/10/1966 – 28/10/2026), các thành viên BAM đã đồng hành cùng Tiểu đoàn 3 và Liên CLB Học viện dựng trại, tổ chức góc sách giao lưu và các hoạt động tập thể sôi nổi.`,
+        coverImage: "/images/events/hoi-trai-60-nam-hvktqs-trai.jpg",
+        eventDate: new Date("2026-10-06T08:00:00+07:00"),
+        endTime: "17:30",
+        location: "Khuôn viên Học viện Kỹ thuật Quân sự — 236 Hoàng Quốc Việt",
+        status: "PAST",
+        maxParticipants: 200,
+        featured: true,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
+        slug: "dem-hoi-giao-luu-va-phao-hoa-ky-niem-60-nam-hvktqs",
+        title: "Đêm Hội Giao Lưu & Pháo Hoa Chào Mừng 60 Năm Truyền Thống HVKTQS",
+        category: "Hội trại & Giao lưu",
+        summary:
+          "Khoảnh khắc bùng nổ cảm xúc của các thành viên CLB BAM cùng hàng nghìn học viên, sinh viên Học viện trong đêm hội giao lưu văn nghệ và pháo hoa rực rỡ.",
+        content: `Khép lại ngày hội trại đầy năng lượng là Đêm hội giao lưu văn nghệ và màn pháo hoa rực rỡ chào mừng 60 năm xây dựng và trưởng thành của Học viện Kỹ thuật Quân sự.`,
+        coverImage: "/images/events/dem-hoi-60-nam-phao-hoa.jpg",
+        eventDate: new Date("2026-10-06T19:00:00+07:00"),
+        endTime: "22:00",
+        location: "Sân vận động — Học viện Kỹ thuật Quân sự",
+        status: "PAST",
+        maxParticipants: 300,
+        featured: true,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
+        slug: "dem-sach-khi-gio-thay-mau-bam-hvktqs-x-su-pham",
+        title: 'Đêm Sách "Khi Gió Thay Màu" — BAM HVKTQS × Sách & Hành Động Sư Phạm',
+        category: "Đêm Sách",
+        summary:
+          "Sự kiện giao lưu đọc sách liên trường đầy ấn tượng tại Sảnh H3 HVKTQS cùng sự góp mặt của các diễn giả: thầy Nguyễn Xuân Thấu, anh Đỗ Ngọc Dũng và anh Cao Thế Anh.",
+        content: `Ngày 12/04/2025 tại Sảnh H3 — Học viện Kỹ thuật Quân sự, CLB Sách & Hành Động HVKTQS (BAM) đã phối hợp cùng CLB Sách và Hành Động Đại học Sư phạm tổ chức thành công Đêm Sách với chủ đề "Khi Gió Thay Màu".`,
+        coverImage: "/images/events/dem-sach-khi-gio-thay-mau.jpg",
+        eventDate: new Date("2025-04-12T18:30:00+07:00"),
+        endTime: "21:30",
+        location: "Sảnh H3 — Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)",
+        status: "PAST",
+        maxParticipants: 250,
+        featured: true,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+      {
+        slug: "sinh-nhat-bam-lan-thu-9-message-in-a-bottle",
+        title: 'Sinh Nhật BAM Lần Thứ 9 — "Message in a Bottle"',
+        category: "Kỷ niệm CLB",
+        summary:
+          "Hồi ức đáng nhớ đêm sinh nhật tròn 9 tuổi của đại gia đình CLB Sách & Hành Động HVKTQS cùng những thông điệp gửi gắm cho chặng đường tuổi lên 10.",
+        content: `Ngày 08/11/2025, đại gia đình BAM đã cùng nhau thổi nến mừng sinh nhật lần thứ 9 với chủ đề đầy thơ mộng "Message in a Bottle".`,
+        coverImage: "/images/events/sinh-nhat-bam-9-message-in-a-bottle.jpg",
+        eventDate: new Date("2025-11-08T18:30:00+07:00"),
+        endTime: "21:30",
+        location: "Học viện Kỹ thuật Quân sự — 236 Hoàng Quốc Việt",
+        status: "PAST",
+        maxParticipants: 180,
+        featured: false,
+        facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+      },
+    ];
 
-Các bạn có thể đặt hàng trực tiếp tại mục Cửa hàng ngay trên website, thanh toán VietQR nhanh chóng hoặc nhận trực tiếp tại bàn trực CLB Sảnh H1.`,
-      coverImage: "/images/product-lixi-classic.jpg",
-      eventDate: new Date("2027-01-05T08:00:00+07:00"),
-      endTime: "18:00",
-      location: "Bàn trực CLB Sảnh H1 & Đặt trực tuyến trên Website",
-      status: "UPCOMING",
-      maxParticipants: 300,
-      featured: false,
-      facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
-    },
-    {
-      slug: "sinh-hoat-book-review-thang-11-thoi-quen-nho-thanh-cong-lon",
-      title: 'Sinh Hoạt Định Kỳ: Review "Atomic Habits" & Chạy Bộ Hành Động',
-      category: "Sinh hoạt CLB",
-      summary:
-        "Nhìn lại buổi sinh hoạt đầy năng lượng của hơn 60 thành viên CLB cùng nhau chia sẻ bài học từ sách và thử thách chạy bộ 5km quanh khuôn viên.",
-      content: `Đúng với tinh thần "Sách và Hành động", buổi sinh hoạt định kỳ tháng 11 không chỉ dừng lại ở việc thảo luận những trang sách hay mà còn kết hợp hoạt động rèn luyện thể chất buổi sáng.
-
-Các thành viên đã cùng nhau:
-- Tổng kết thử thách "21 ngày đọc 20 trang sách mỗi tối".
-- Chia nhóm thảo luận 4 quy luật hình thành thói quen từ cuốn Atomic Habits.
-- Hoàn thành cung chạy đồng đội 5km tràn đầy năng lượng.
-
-Cảm ơn tất cả các học viên và sinh viên đã tham gia nhiệt tình. Hẹn gặp lại mọi người ở các hoạt động tháng 12!`,
-      coverImage: "/images/event-bookfair.jpg",
-      eventDate: new Date("2026-11-22T06:30:00+07:00"),
-      endTime: "10:30",
-      location: "Sân vận động & Phòng sinh hoạt CLB - HVKTQS",
-      status: "PAST",
-      maxParticipants: 80,
-      featured: false,
-      facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
-    },
-  ];
-
-  const seededEvents: Record<string, string> = {};
-  for (const ev of eventsData) {
-    const event = await prisma.event.upsert({
-      where: { slug: ev.slug },
-      update: {},
-      create: ev,
-    });
-    seededEvents[ev.slug] = event.id;
+    for (const ev of eventsData) {
+      const created = await prisma.event.create({ data: ev });
+      if (!firstEventId) firstEventId = created.id;
+    }
   }
 
-  // 4. Fundraiser Shop Products (Keychains & Lì xì)
-  const productsData = [
-    {
-      slug: "moc-khoa-mica-bieu-trung-bna-hvktqs",
-      name: "Móc Khóa Mica Đôi Biểu Trưng BNA HVKTQS",
-      category: "KEYCHAIN",
-      price: 25000,
-      originalPrice: 30000,
-      description:
-        "Móc khóa Mica 2 lớp in UV chống xước hình cuốn sách mở kết hợp ngôi sao vàng đặc trưng Học viện Kỹ thuật Quân sự. Kèm khoen kim loại chắc chắn, thích hợp treo balo, chìa khóa phòng.",
-      image: "/images/product-keychain-acrylic.jpg",
-      stock: 48,
-      badge: "Bán chạy",
-      featured: true,
-    },
-    {
-      slug: "moc-khoa-go-khac-laser-sach-va-la-ban",
-      name: "Móc Khóa Gỗ Óc Chó Khắc Laser — Sách & La Bàn",
-      category: "KEYCHAIN",
-      price: 35000,
-      originalPrice: 45000,
-      description:
-        "Chế tác thủ công từ gỗ óc chó tự nhiên phủ dầu bảo vệ, khắc laser tinh xảo hình cuốn sách cổ điển kèm charm la bàn định hướng tri thức. Món quà ý nghĩa cho bạn bè, đồng đội.",
-      image: "/images/product-keychain-wood.jpg",
-      stock: 30,
-      badge: "Độc quyền MTA",
-      featured: true,
-    },
-    {
-      slug: "bo-5-bao-li-xi-xuan-tri-thuc-do-vang",
-      name: 'Bộ 5 Bao Lì Xì "Xuân Tri Thức" (Đỏ Son Ép Kim)',
-      category: "LIXI",
-      price: 20000,
-      originalPrice: 25000,
-      description:
-        "Bộ gồm 5 phong bao lì xì kích thước chuẩn (8x16cm, đựng thẳng tờ 500k), giấy mỹ thuật dày 180gsm, họa tiết hoa mai, chim hạc và trang sách mở ép kim vàng sang trọng.",
-      image: "/images/product-lixi-classic.jpg",
-      stock: 120,
-      badge: "Phiên bản Tết",
-      featured: true,
-    },
-    {
-      slug: "bo-5-bao-li-xi-hanh-dong-vuon-xa-hien-dai",
-      name: 'Bộ 5 Bao Lì Xì "Hành Động Vươn Xa" (Cam & Xanh Navy)',
-      category: "LIXI",
-      price: 20000,
-      originalPrice: 25000,
-      description:
-        "Thiết kế trẻ trung theo bộ nhận diện Sách và Hành động kết hợp đèn lồng và sách mở, in sắc nét trên giấy couche mờ cao cấp, kèm lời chúc đọc sách hay mỗi năm mới.",
-      image: "/images/product-lixi-modern.jpg",
-      stock: 95,
-      badge: "Mẫu mới",
-      featured: true,
-    },
-    {
-      slug: "combo-xuan-yeu-sach-10-li-xi-va-1-moc-khoa-mica",
-      name: "Combo Xuân Yêu Sách (10 Bao Lì Xì + 1 Móc Khóa Mica)",
-      category: "COMBO",
-      price: 55000,
-      originalPrice: 65000,
-      description:
-        "Tiết kiệm ngay 10.000đ và đóng góp trực tiếp vào Quỹ Tủ Sách Học Viện! Gồm 1 bộ 5 lì xì Xuân Tri Thức, 1 bộ 5 lì xì Hành Động Vươn Xa và 1 móc khóa Mica BNA HVKTQS.",
-      image: "/images/product-lixi-modern.jpg",
-      stock: 40,
-      badge: "Tiết kiệm",
-      featured: true,
-    },
-    {
-      slug: "combo-qua-tang-ban-doc-mta-cao-cap",
-      name: "Combo Quà Tặng Bạn Đọc MTA (2 Móc Khóa + 10 Bao Lì Xì)",
-      category: "COMBO",
-      price: 85000,
-      originalPrice: 100000,
-      description:
-        "Bộ quà tặng đầy đủ gồm cả móc khóa Mica + móc khóa Gỗ khắc laser và 10 bao lì xì 2 phiên bản, tặng kèm 2 bookmark in trích dẫn hay của CLB.",
-      image: "/images/product-keychain-wood.jpg",
-      stock: 25,
-      badge: "Quà tặng",
-      featured: false,
-    },
-  ];
-
+  // 4. Fundraiser Shop Products (only seed if empty)
+  const existingProducts = await prisma.product.count();
   const seededProducts: Record<string, { id: string; name: string; price: number }> = {};
-  for (const p of productsData) {
-    const prod = await prisma.product.upsert({
-      where: { slug: p.slug },
-      update: {},
-      create: p,
-    });
-    seededProducts[p.slug] = { id: prod.id, name: prod.name, price: prod.price };
+
+  if (existingProducts === 0) {
+    const productsData = [
+      {
+        slug: "moc-khoa-mica-bieu-trung-bna-hvktqs",
+        name: "Móc Khóa Mica Đôi Biểu Trưng BAM HVKTQS",
+        category: "KEYCHAIN",
+        price: 25000,
+        originalPrice: 30000,
+        description:
+          "Móc khóa Mica 2 lớp in UV chống xước hình cuốn sách mở kết hợp ngôi sao vàng đặc trưng Học viện Kỹ thuật Quân sự. Kèm khoen kim loại chắc chắn, thích hợp treo balo, chìa khóa phòng.",
+        image: "/images/product-keychain-acrylic.jpg",
+        stock: 48,
+        badge: "Bán chạy",
+        featured: true,
+      },
+      {
+        slug: "moc-khoa-go-khac-laser-sach-va-la-ban",
+        name: "Móc Khóa Gỗ Óc Chó Khắc Laser — Sách & La Bàn",
+        category: "KEYCHAIN",
+        price: 35000,
+        originalPrice: 45000,
+        description:
+          "Chế tác thủ công từ gỗ óc chó tự nhiên phủ dầu bảo vệ, khắc laser tinh xảo hình cuốn sách cổ điển kèm charm la bàn định hướng tri thức. Món quà ý nghĩa cho bạn bè, đồng đội.",
+        image: "/images/product-keychain-wood.jpg",
+        stock: 30,
+        badge: "Độc quyền MTA",
+        featured: true,
+      },
+      {
+        slug: "bo-5-bao-li-xi-xuan-tri-thuc-do-vang",
+        name: 'Bộ 5 Bao Lì Xì "Xuân Tri Thức" (Đỏ Son Ép Kim)',
+        category: "LIXI",
+        price: 20000,
+        originalPrice: 25000,
+        description:
+          "Bộ gồm 5 phong bao lì xì kích thước chuẩn (8x16cm, đựng thẳng tờ 500k), giấy mỹ thuật dày 180gsm, họa tiết hoa mai, chim hạc và trang sách mở ép kim vàng sang trọng.",
+        image: "/images/product-lixi-classic.jpg",
+        stock: 120,
+        badge: "Phiên bản Tết",
+        featured: true,
+      },
+      {
+        slug: "bo-5-bao-li-xi-hanh-dong-vuon-xa-hien-dai",
+        name: 'Bộ 5 Bao Lì Xì "Hành Động Vươn Xa" (Thiết Kế BAM)',
+        category: "LIXI",
+        price: 20000,
+        originalPrice: 25000,
+        description:
+          "Thiết kế trẻ trung kết hợp đèn lồng và sách mở, in sắc nét trên giấy couche mờ cao cấp, kèm lời chúc đọc sách hay mỗi năm mới.",
+        image: "/images/product-lixi-modern.jpg",
+        stock: 95,
+        badge: "Mẫu mới",
+        featured: true,
+      },
+      {
+        slug: "combo-xuan-yeu-sach-10-li-xi-va-1-moc-khoa-mica",
+        name: "Combo Xuân Yêu Sách (10 Bao Lì Xì + 1 Móc Khóa Mica)",
+        category: "COMBO",
+        price: 55000,
+        originalPrice: 65000,
+        description:
+          "Tiết kiệm ngay 10.000đ và đóng góp trực tiếp vào Quỹ Tủ Sách Học Viện! Gồm 1 bộ 5 lì xì Xuân Tri Thức, 1 bộ 5 lì xì Hành Động Vươn Xa và 1 móc khóa Mica BAM HVKTQS.",
+        image: "/images/product-lixi-modern.jpg",
+        stock: 40,
+        badge: "Tiết kiệm",
+        featured: true,
+      },
+      {
+        slug: "combo-qua-tang-ban-doc-mta-cao-cap",
+        name: "Combo Quà Tặng Bạn Đọc MTA (2 Móc Khóa + 10 Bao Lì Xì)",
+        category: "COMBO",
+        price: 85000,
+        originalPrice: 100000,
+        description:
+          "Bộ quà tặng đầy đủ gồm cả móc khóa Mica + móc khóa Gỗ khắc laser và 10 bao lì xì 2 phiên bản, tặng kèm 2 bookmark in trích dẫn hay của CLB.",
+        image: "/images/product-keychain-wood.jpg",
+        stock: 25,
+        badge: "Quà tặng",
+        featured: false,
+      },
+    ];
+
+    for (const p of productsData) {
+      const prod = await prisma.product.create({ data: p });
+      seededProducts[p.slug] = { id: prod.id, name: prod.name, price: prod.price };
+    }
   }
 
-  // 5. Sample Borrow Records (only if empty)
+  // 5. Sample Borrow Records (only if empty and books were just seeded)
   const existingBorrows = await prisma.borrowRecord.count();
-  if (existingBorrows === 0) {
+  if (existingBorrows === 0 && seededBooks["BNA-002"]) {
     const now = new Date();
     const daysAgo = (n: number) => new Date(now.getTime() - n * 86400000);
     const daysAhead = (n: number) => new Date(now.getTime() + n * 86400000);
@@ -463,7 +498,7 @@ Cảm ơn tất cả các học viên và sinh viên đã tham gia nhiệt tình
           pickupDate: daysAgo(5),
           borrowDate: daysAgo(5),
           dueDate: daysAhead(9),
-          memberNote: "Mình nhận sách lúc 17h tại bàn trực sảnh H1 ạ.",
+          memberNote: "Mình ghé nhận sách vào Thứ 7 tại Phòng 412, Tầng 4, Tòa S9 mới ạ.",
           adminNote: "Đã bàn giao sách tình trạng mới 100%.",
         },
         {
@@ -486,7 +521,7 @@ Cảm ơn tất cả các học viên và sinh viên đã tham gia nhiệt tình
           borrowDate: daysAgo(12),
           dueDate: daysAhead(2),
           returnRequestedAt: daysAgo(0),
-          memberNote: "Mình đã đọc xong, hẹn trả chiều mai 16h30 ở sảnh H1.",
+          memberNote: "Mình đã đọc xong, hẹn trả vào Chủ Nhật tại Phòng 412, Tầng 4, Tòa S9 mới.",
           adminNote: "",
         },
         {
@@ -508,17 +543,17 @@ Cảm ơn tất cả các học viên và sinh viên đã tham gia nhiệt tình
 
   // 6. Sample Event Registration
   const existingRegs = await prisma.eventRegistration.count();
-  if (existingRegs === 0 && seededEvents["ngay-hoi-doi-sach-va-goc-doc-mta-2026"]) {
+  if (existingRegs === 0 && firstEventId) {
     await prisma.eventRegistration.create({
       data: {
-        eventId: seededEvents["ngay-hoi-doi-sach-va-goc-doc-mta-2026"],
+        eventId: firstEventId,
         userId: member.id,
         fullName: member.fullName,
         studentCode: member.studentCode,
         unit: member.unit,
         phone: member.phone,
         email: member.email,
-        note: "Mình sẽ mang 3 cuốn sách văn học đến đổi!",
+        note: "Hẹn gặp mọi người tại Đêm Sách BAM nhé!",
       },
     });
   }
@@ -538,12 +573,13 @@ Cảm ơn tất cả các học viên và sinh viên đã tham gia nhiệt tình
           unit: member.unit,
           phone: member.phone,
           deliveryMethod: "PICKUP_CLUB",
-          deliveryAddress: "Bàn trực CLB - Sảnh Nhà H1",
+          deliveryAddress:
+            "Phòng 412, Tầng 4, Tòa S9 mới — HVKTQS (Hoạt động Thứ 7 & Chủ Nhật)",
           paymentMethod: "VIETQR",
           paymentStatus: "PAID",
           orderStatus: "READY",
           totalAmount: p1.price + p2.price * 2,
-          note: "Lấy cùng lúc qua trả sách chiều mai nhé CLB!",
+          note: "Lấy cùng lúc qua trả sách cuối tuần tại Phòng 412 S9 mới nhé CLB!",
           items: {
             create: [
               {
@@ -565,9 +601,7 @@ Cảm ơn tất cả các học viên và sinh viên đã tham gia nhiệt tình
     }
   }
 
-  console.log("Seed complete!");
-  console.log("Admin login: admin@bnamta.edu.vn / Admin@123");
-  console.log("Member login: hv.nguyenminh@mta.edu.vn / Member@123");
+  console.log("Seed complete! Admin: admin@bnamta.edu.vn / Admin@123");
   void admin;
 }
 
