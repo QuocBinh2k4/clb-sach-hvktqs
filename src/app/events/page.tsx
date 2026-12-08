@@ -1,12 +1,10 @@
 import React from "react";
-import Link from "next/link";
 import {
   CalendarDays,
   Clock,
   MapPin,
   Users,
   ExternalLink,
-  ArrowRight,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { CLUB_INFO, EVENT_STATUS_LABELS, formatDate } from "@/lib/format";
@@ -62,9 +60,11 @@ export default async function EventsPage() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {upcoming.map((ev) => (
-              <Link
+              <a
                 key={ev.id}
-                href={`/events/${ev.slug}`}
+                href={ev.facebookPostUrl || CLUB_INFO.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group card-elevated flex flex-col overflow-hidden rounded-2xl border border-[#D7E5DC] bg-white shadow-2xs hover:border-[#008F39]/50"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#E4F0E8]">
@@ -113,12 +113,12 @@ export default async function EventsPage() {
                         {ev.maxParticipants ? ` / ${ev.maxParticipants}` : ""} người đăng ký
                       </span>
                       <span className="inline-flex items-center gap-1 font-bold text-[#008F39]">
-                        Chi tiết &amp; Đăng ký <ArrowRight className="h-3.5 w-3.5" />
+                        Xem bài viết Fanpage <ExternalLink className="h-3.5 w-3.5" />
                       </span>
                     </div>
                   </div>
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         )}
@@ -132,9 +132,11 @@ export default async function EventsPage() {
           </h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {past.map((ev) => (
-              <Link
+              <a
                 key={ev.id}
-                href={`/events/${ev.slug}`}
+                href={ev.facebookPostUrl || CLUB_INFO.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group card-elevated flex flex-col overflow-hidden rounded-2xl border border-[#D7E5DC] bg-white/90 shadow-2xs hover:bg-white hover:border-[#008F39]/40"
               >
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#E4F0E8]">
@@ -157,8 +159,13 @@ export default async function EventsPage() {
                   <p className="mt-2 text-xs text-[#425A4B] line-clamp-2 flex-1">
                     {ev.summary}
                   </p>
+                  <div className="mt-3 pt-3 border-t border-[#EAF3ED] flex items-center justify-end">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#008F39]">
+                      Xem bài viết Fanpage <ExternalLink className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         </section>

@@ -8,7 +8,6 @@ import {
   Sparkles,
   ExternalLink,
   CheckCircle2,
-  Users,
   Gift,
   MapPin,
   Award,
@@ -300,8 +299,10 @@ export default async function HomePage() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featuredEvents.map((ev, idx) => (
               <RevealOnScroll key={ev.id} delay={(idx % 3) * 90}>
-                <Link
-                  href={`/events/${ev.slug}`}
+                <a
+                  href={ev.facebookPostUrl || CLUB_INFO.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-xs transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/[0.11] hover:border-[#FACC15]/75 hover:shadow-2xl hover:shadow-black/30"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-emerald-950">
@@ -352,12 +353,12 @@ export default async function HomePage() {
                         <span className="truncate">{ev.location}</span>
                       </span>
                       <span className="inline-flex items-center gap-1 text-[#FACC15] font-bold shrink-0">
-                        <Users className="h-3.5 w-3.5" />
-                        {ev._count.registrations} đk
+                        Xem Fanpage
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </span>
                     </div>
                   </div>
-                </Link>
+                </a>
               </RevealOnScroll>
             ))}
           </div>

@@ -367,6 +367,22 @@ export function AdminEventsTab({
 
               <div className="sm:col-span-2">
                 <label className="block text-xs font-bold text-[#0B3B22] mb-1">
+                  Link bài viết sự kiện trên Fanpage Facebook *
+                </label>
+                <input
+                  type="url"
+                  required
+                  value={form.facebookPostUrl}
+                  onChange={(e) =>
+                    setForm({ ...form, facebookPostUrl: e.target.value })
+                  }
+                  placeholder="https://www.facebook.com/photo/?fbid=... hoặc link bài viết Fanpage"
+                  className="w-full rounded-xl border border-[#C4D9CC] bg-[#F6FAF7] px-3 py-2 text-sm"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-bold text-[#0B3B22] mb-1">
                   Ảnh bìa sự kiện
                 </label>
                 <div className="flex gap-2">

@@ -24,7 +24,7 @@ Bạn có thể đặt mua trực tiếp tại mục Cửa hàng ngay trên webs
     status: "ONGOING",
     maxParticipants: 300,
     featured: true,
-    facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+    facebookPostUrl: "https://www.facebook.com/photo/?fbid=2059571658323726",
   },
   {
     slug: "sinh-hoat-doc-sach-va-mo-cua-tu-sach-bam-cuoi-tuan",
@@ -66,7 +66,7 @@ CLB xin trân trọng gửi lời cảm ơn sâu sắc tới:
     status: "PAST",
     maxParticipants: 250,
     featured: true,
-    facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+    facebookPostUrl: "https://www.facebook.com/photo/?fbid=2082966762650882",
   },
   {
     slug: "hoi-trai-ky-niem-60-nam-hvktqs-gian-trai-bam-va-lien-clb",
@@ -82,7 +82,7 @@ CLB xin trân trọng gửi lời cảm ơn sâu sắc tới:
     status: "PAST",
     maxParticipants: 200,
     featured: true,
-    facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+    facebookPostUrl: "https://www.facebook.com/photo/?fbid=2038819237065635",
   },
   {
     slug: "sinh-nhat-bam-lan-thu-9-message-in-a-bottle",
@@ -98,7 +98,7 @@ CLB xin trân trọng gửi lời cảm ơn sâu sắc tới:
     status: "PAST",
     maxParticipants: 180,
     featured: true,
-    facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+    facebookPostUrl: "https://www.facebook.com/photo/?fbid=1753108502303378",
   },
   {
     slug: "dem-sach-khi-gio-thay-mau-bam-hvktqs-x-su-pham",
@@ -116,7 +116,7 @@ Chương trình vinh dự đón tiếp các diễn giả: thầy Nguyễn Xuân 
     status: "PAST",
     maxParticipants: 250,
     featured: true,
-    facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+    facebookPostUrl: "https://www.facebook.com/photo/?fbid=1581193232828240",
   },
   {
     slug: "hoi-trai-2024-dong-ve-lua-len-lien-minh-4-clb-hvktqs",
@@ -132,7 +132,7 @@ Chương trình vinh dự đón tiếp các diễn giả: thầy Nguyễn Xuân 
     status: "PAST",
     maxParticipants: 300,
     featured: false,
-    facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+    facebookPostUrl: "https://www.facebook.com/photo/?fbid=1481403199473911",
   },
   {
     slug: "sweet-party-mung-sinh-nhat-lan-thu-8-clb-bam",
@@ -148,7 +148,7 @@ Chương trình vinh dự đón tiếp các diễn giả: thầy Nguyễn Xuân 
     status: "PAST",
     maxParticipants: 150,
     featured: false,
-    facebookPostUrl: "https://www.facebook.com/sachvahanhdongHVKTQS",
+    facebookPostUrl: "https://www.facebook.com/photo/?fbid=1454840588796839",
   },
 ];
 
